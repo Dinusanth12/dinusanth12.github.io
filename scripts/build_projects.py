@@ -65,7 +65,10 @@ def pick(repos: list[dict], featured: set[str]) -> list[dict]:
     out = []
     for r in repos:
         name = str(r.get("name") or "")
-        if (r.get("fork") or r.get("archived") or r.get("private") or not r.get("size")
+        # GitHub fills in "size" lazily (hours, for a new repo), so a repo only counts as empty
+        # when it is size 0 AND nothing was pushed after it was created.
+        empty = not r.get("size") and str(r.get("pushed_at") or "") <= str(r.get("created_at") or "")
+        if (r.get("fork") or r.get("archived") or r.get("private") or empty
                 or not (r.get("description") or "").strip()
                 or name.lower() in SKIP or name.lower() in featured):
             continue
