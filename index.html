@@ -3,23 +3,26 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Dinusanth Surendran — Software Developer</title>
-<meta name="description" content="Dinusanth Surendran, software developer in Toronto. I build systems that run themselves: production automation, deployment pipelines and quantitative research." />
+<title>Dinusanth Surendran | Software Developer, Toronto</title>
+<meta name="description" content="Dinusanth Surendran, software developer in Toronto. I build systems that run themselves: production automation, data pipelines and quantitative research. Open to freelance projects." />
 <meta name="author" content="Dinusanth Surendran" />
 <meta name="theme-color" content="#0C0E12" />
 
 <!-- Open Graph / Twitter — update the domain below if the production URL changes -->
 <link rel="canonical" href="https://dinusanth-portfolio.vercel.app/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Dinusanth Surendran — Software Developer" />
-<meta property="og:description" content="Systems that run themselves: production automation, deployment pipelines and quantitative research." />
+<meta property="og:title" content="Dinusanth Surendran | Software Developer, Toronto" />
+<meta property="og:description" content="I build systems that run themselves: production automation, data pipelines and quantitative research. Open to freelance projects." />
 <meta property="og:url" content="https://dinusanth-portfolio.vercel.app/" />
-<meta property="og:image" content="https://dinusanth-portfolio.vercel.app/profile.jpg" />
+<meta property="og:image" content="https://dinusanth-portfolio.vercel.app/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Dinusanth Surendran, software developer in Toronto" />
 <meta property="og:site_name" content="Dinusanth Surendran" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Dinusanth Surendran — Software Developer" />
-<meta name="twitter:description" content="Production automation, deployment pipelines, and quantitative trading systems." />
-<meta name="twitter:image" content="https://dinusanth-portfolio.vercel.app/profile.jpg" />
+<meta name="twitter:title" content="Dinusanth Surendran | Software Developer, Toronto" />
+<meta name="twitter:description" content="Production automation, data pipelines and quantitative research. Open to freelance projects." />
+<meta name="twitter:image" content="https://dinusanth-portfolio.vercel.app/og.png" />
 
 <!-- Favicon: emerald rounded square matching .brand .mark -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%2334D39A'/%3E%3C/svg%3E" />
@@ -35,6 +38,7 @@
   "image": "https://dinusanth-portfolio.vercel.app/profile.jpg",
   "address": { "@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "McMaster University" },
+  "knowsAbout": ["Python", "Data pipelines", "Spreadsheet automation", "Deployment automation", "Quantitative finance"],
   "sameAs": [
     "https://github.com/dinusanth12",
     "https://linkedin.com/in/dinusanth-surendran"
@@ -486,6 +490,27 @@
     flex: none;
   }
   .status b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Freelance ---------- */
+  .status-sep { width: 1px; height: 0.95em; background: var(--line-2); display: inline-block; }
+  .status-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .status-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 520px) { .status { flex-wrap: wrap; row-gap: 0.25rem; } .status-sep { display: none; } }
+  .hire-grid { display: grid; grid-template-columns: 1fr; gap: clamp(1.25rem, 2.5vw, 1.8rem); }
+  @media (min-width: 900px) { .hire-grid { grid-template-columns: repeat(3, 1fr); } }
+  .hire-num { display: block; font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 1.05rem; margin-bottom: 0.9rem; }
+  .hire-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: 1fr; gap: 1.1rem 2rem; margin-top: clamp(2rem, 4vw, 3rem); }
+  @media (min-width: 900px) { .hire-steps { grid-template-columns: repeat(3, 1fr); } }
+  .hire-steps li { counter-increment: step; position: relative; padding-left: 2.7rem; color: var(--muted); font-size: 0.98rem; }
+  .hire-steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 0.1rem;
+    width: 1.85rem; height: 1.85rem; border-radius: 50%;
+    border: 1px solid rgba(52,211,154,0.35); background: var(--accent-soft);
+    color: var(--accent); font-size: 0.85rem; font-weight: 600;
+    display: grid; place-items: center;
+  }
+  .hire-steps b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 0.15rem; }
+  .hire-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: clamp(2rem, 4vw, 2.8rem); }
   @keyframes pulse {
     0% { box-shadow: 0 0 0 0 rgba(52,211,154,0.5); }
     70% { box-shadow: 0 0 0 9px rgba(52,211,154,0); }
@@ -962,7 +987,7 @@
 <!-- ============================ HEADER ============================ -->
 <header class="site-header" id="header">
   <div class="wrap header-inner">
-    <a href="#top" class="brand" aria-label="Dinusanth Surendran — home">
+    <a href="#top" class="brand" aria-label="Dinusanth Surendran, home">
       <span class="mark" aria-hidden="true"></span>
       Dinusanth Surendran
     </a>
@@ -971,6 +996,7 @@
         <a href="#about" data-link>About</a>
         <a href="#experience" data-link>Experience</a>
         <a href="#projects" data-link>Projects</a>
+        <a href="#freelance" data-link>Freelance</a>
         <a href="#skills" data-link>Skills</a>
       </div>
       <a href="mailto:surendrd@mcmaster.ca" class="btn btn-ghost" data-magnetic data-link>Get in touch</a>
@@ -988,8 +1014,9 @@
     <a href="#about" style="--i:0" data-link>About</a>
     <a href="#experience" style="--i:1" data-link>Experience</a>
     <a href="#projects" style="--i:2" data-link>Projects</a>
-    <a href="#skills" style="--i:3" data-link>Skills</a>
-    <a href="mailto:surendrd@mcmaster.ca" class="mobile-menu-cta" style="--i:4" data-link>Get in touch</a>
+    <a href="#freelance" style="--i:3" data-link>Freelance</a>
+    <a href="#skills" style="--i:4" data-link>Skills</a>
+    <a href="mailto:surendrd@mcmaster.ca" class="mobile-menu-cta" style="--i:5" data-link>Get in touch</a>
   </nav>
 </div>
 
@@ -1018,7 +1045,7 @@
       </p>
       <div class="status reveal">
         <span class="pulse" aria-hidden="true"></span>
-        Currently: <b>Seeking Summer 2027 internships</b>
+        Currently: <b>Seeking Summer 2027 internships</b> <span class="status-sep" aria-hidden="true"></span> <a href="#freelance" class="status-link" data-link>Open to freelance work</a>
       </div>
       <div class="hero-cta reveal">
         <a href="mailto:surendrd@mcmaster.ca" class="btn btn-primary" data-magnetic data-link>
@@ -1052,7 +1079,7 @@
             Most recently a software developer on <strong>RBC Capital Markets' Quantitative Technology Services</strong> team, where I built deployment automation for electronic market-making infrastructure.
           </p>
           <p>
-            I care about systems that are fast, tested, and reliable in production — and I build <strong>quantitative tooling</strong> on the side.
+            I care about systems that are fast, tested, and reliable in production, and I build <strong>quantitative tooling</strong> on the side.
           </p>
           <p>
             Studying <strong>Automation Systems Engineering Technology</strong> at McMaster University (graduating April 2028).
@@ -1086,14 +1113,14 @@
         <!-- 1 -->
         <article class="tl-item reveal">
           <div class="tl-meta">
-            <div class="period">Jan 2026 – Aug 2026</div>
+            <div class="period">Jan 2026 to Aug 2026</div>
             <div class="loc">Toronto, ON</div>
           </div>
           <div class="tl-content">
             <h3 class="tl-role">Software Developer</h3>
-            <p class="tl-org"><b>RBC Capital Markets</b> — Quantitative Technology Services (Canadian Central Risk Book &amp; Electronic Market Making)</p>
+            <p class="tl-org"><b>RBC Capital Markets</b>, Quantitative Technology Services (Canadian Central Risk Book &amp; Electronic Market Making)</p>
             <ul class="tl-points">
-              <li>Authored deployment automation scripts and consolidated parallel project instances, cutting total execution time from <strong>~1 instance/min (unbounded) to under 2.5 minutes total</strong> by parallelizing all 7 instances into a single optimized run — including production releases for 2 versions.</li>
+              <li>Authored deployment automation scripts and consolidated parallel project instances, cutting total execution time from <strong>~1 instance/min (unbounded) to under 2.5 minutes total</strong> by parallelizing all 7 instances into a single optimized run, including production releases for 2 versions.</li>
               <li>Built an end-to-end automated deployment pipeline (SSH-based deployment of scripts, configs, and Spring Boot services across repositories), reducing manual deployment time by <strong>~<span data-count="30">30</span> minutes per release</strong>.</li>
             </ul>
           </div>
@@ -1102,7 +1129,7 @@
         <!-- 2 -->
         <article class="tl-item reveal">
           <div class="tl-meta">
-            <div class="period">Jul 2025 – Feb 2026</div>
+            <div class="period">Jul 2025 to Feb 2026</div>
             <div class="loc">Remote</div>
           </div>
           <div class="tl-content">
@@ -1118,7 +1145,7 @@
         <!-- 3 -->
         <article class="tl-item reveal">
           <div class="tl-meta">
-            <div class="period">May 2025 – Dec 2025</div>
+            <div class="period">May 2025 to Dec 2025</div>
             <div class="loc">Toronto, ON · Hybrid</div>
           </div>
           <div class="tl-content">
@@ -1135,7 +1162,7 @@
         <!-- 4 -->
         <article class="tl-item reveal">
           <div class="tl-meta">
-            <div class="period">Feb 2023 – Present</div>
+            <div class="period">Feb 2023 to Present</div>
             <div class="loc">Remote · Non-Profit</div>
           </div>
           <div class="tl-content">
@@ -1158,7 +1185,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">Projects</span>
         <h2 class="section-title">Things I've <em>built</em>.</h2>
-        <p class="section-sub">Quantitative research, derivatives pricing, and prediction systems — built for performance and reproducibility.</p>
+        <p class="section-sub">Quantitative research, derivatives pricing, and prediction systems, built for performance and reproducibility.</p>
       </div>
 
       <div class="projects-grid" data-stagger>
@@ -1166,11 +1193,11 @@
         <article class="card card-featured reveal" data-cursor-text="View">
           <i class="card-border" aria-hidden="true"></i>
           <div class="card-top">
-            <h3 class="card-title">NexLane — Autonomous Outreach Platform</h3>
+            <h3 class="card-title">NexLane: Autonomous Outreach Platform</h3>
             <span class="card-date">2026</span>
           </div>
           <p class="card-desc">
-            A full-stack product that automatically generates a real, hosted demo website for a local business, then runs a guardrailed cold-email engine that delivers it. Built the site generator, the autonomous scheduling engine, Gmail OAuth sending, Stripe payments, Telegram alerts, a Google-login admin console, and the SQLite/Drizzle data layer — end to end.
+            A full-stack product that automatically generates a real, hosted demo website for a local business, then runs a guardrailed cold-email engine that delivers it. Built the site generator, the autonomous scheduling engine, Gmail OAuth sending, Stripe payments, Telegram alerts, a Google-login admin console, and the SQLite/Drizzle data layer, end to end.
           </p>
           <div class="pills">
             <span class="pill">Site generator</span>
@@ -1221,7 +1248,7 @@
         <article class="card reveal" data-cursor-text="View">
           <div class="card-top">
             <h3 class="card-title">Quantitative Backtesting Research Framework</h3>
-            <span class="card-date">Jul 2025 – Present</span>
+            <span class="card-date">Jul 2025 to Present</span>
           </div>
           <p class="card-desc">
             Refactored an ETF/equity backtesting engine into a modular, production-grade research framework with plug-and-play strategy classes, config-driven runs, and structured experiment tracking. Full risk-analytics suite (Sharpe, Sortino, Calmar, max drawdown, profit factor, win rate), with realistic slippage/commission modeling and vectorized NumPy for high-performance backtests.
@@ -1250,7 +1277,7 @@
             <span class="card-date">2025</span>
           </div>
           <p class="card-desc">
-            Full-stack derivatives pricing platform using Black-Scholes, Binomial Tree, and Monte Carlo (with variance reduction) for European and American options. Integrates real-time market data to compute and visualize the Greeks (Delta, Gamma, Vega, Theta, Rho) and interactive 3D pricing surfaces — FastAPI backend, Streamlit frontend.
+            Full-stack derivatives pricing platform using Black-Scholes, Binomial Tree, and Monte Carlo (with variance reduction) for European and American options. Integrates real-time market data to compute and visualize the Greeks (Delta, Gamma, Vega, Theta, Rho) and interactive 3D pricing surfaces, with a FastAPI backend and a Streamlit frontend.
           </p>
           <div class="pills">
             <span class="pill">Black-Scholes</span>
@@ -1276,10 +1303,10 @@
             <span class="card-date">2026</span>
           </div>
           <p class="card-desc">
-            A match-prediction system combining Elo ratings, Dixon–Coles Poisson goal modeling, and 12+ calibrated signals (form, head-to-head, squad value, injuries, coach, weather, altitude, travel/jet-lag, market odds) into a CLI that forecasts 1X2 outcomes, xG, and secondary stats (shots, corners, cards) for all 48 nations. Integrates free/optional APIs (Transfermarkt, Open-Meteo, ESPN, The Odds API) with caching, walk-forward backtesting, and per-factor breakdowns.
+            A match-prediction system combining Elo ratings, Dixon-Coles Poisson goal modeling, and 12+ calibrated signals (form, head-to-head, squad value, injuries, coach, weather, altitude, travel/jet-lag, market odds) into a CLI that forecasts 1X2 outcomes, xG, and secondary stats (shots, corners, cards) for all 48 nations. Integrates free/optional APIs (Transfermarkt, Open-Meteo, ESPN, The Odds API) with caching, walk-forward backtesting, and per-factor breakdowns.
           </p>
           <div class="pills">
-            <span class="pill">Elo + Dixon–Coles</span>
+            <span class="pill">Elo + Dixon-Coles</span>
             <span class="pill">12+ signals</span>
             <span class="pill">48 nations</span>
           </div>
@@ -1293,6 +1320,66 @@
             </a>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FREELANCE ============================ -->
+  <section id="freelance">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Freelance</span>
+        <h2 class="section-title">Hand me the <em>tedious</em> part.</h2>
+        <p class="section-sub">Small, fixed-price projects for businesses and teams. Send a sample of the problem and I'll reply with what I would build, how long it takes and the price, before you commit to anything.</p>
+      </div>
+
+      <div class="hire-grid" data-stagger>
+        <article class="card reveal">
+          <span class="hire-num">01</span>
+          <h3 class="card-title">Spreadsheet cleanup and automation</h3>
+          <p class="card-desc">Messy exports, duplicate rows, broken dates, ten files that should be one. I clean the data and set up a script or formulas so next week's report builds itself.</p>
+          <div class="pills"><span class="pill">1,000+ records a week cleaned at RBC</span></div>
+          <div class="tags"><span class="tag">CSV</span><span class="tag">Excel files</span><span class="tag">Google Sheets</span><span class="tag">Python</span></div>
+          <div class="card-foot">
+            <a href="./tools/clean/" class="card-link" data-link data-cursor-text="Open">Try the free cleaner <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <span class="hire-num">02</span>
+          <h3 class="card-title">Scripts and data pipelines</h3>
+          <p class="card-desc">A job that pulls data from an API or a database, cleans it and drops it where you need it, on a schedule. It ships with tests, so it keeps working after I hand it over.</p>
+          <div class="pills"><span class="pill">60% less manual QA after a CI/CD rewrite</span></div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Bash</span><span class="tag">CI/CD</span></div>
+          <div class="card-foot">
+            <a href="https://dinusanth12.github.io/market-events-lab/" target="_blank" rel="noopener noreferrer" class="card-link" data-link data-cursor-text="Open">See a study that runs daily <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <span class="hire-num">03</span>
+          <h3 class="card-title">Dashboards and internal tools</h3>
+          <p class="card-desc">A small web app your team opens in a browser: the charts, filters and numbers you check every morning, in one place instead of five tabs.</p>
+          <div class="pills"><span class="pill">Options pricing platform with live Greeks</span></div>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">Streamlit</span><span class="tag">Plotly</span><span class="tag">PostgreSQL</span></div>
+          <div class="card-foot">
+            <a href="https://github.com/Dinusanth12/enterprise-options-trading-platform" target="_blank" rel="noopener noreferrer" class="card-link" data-link data-cursor-text="Open">See the options platform <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+      </div>
+
+      <ol class="hire-steps reveal">
+        <li><b>Send a sample.</b> Email the file or describe the task, with anything private removed.</li>
+        <li><b>Get a fixed price.</b> A plain-English plan of what I'd build, how long it takes and what it costs.</li>
+        <li><b>Check it, keep it.</b> You test the result, then get the files and a short guide to running them.</li>
+      </ol>
+
+      <div class="hire-cta reveal">
+        <a href="mailto:surendrd@mcmaster.ca?subject=Freelance%20project" class="btn btn-primary" data-magnetic data-link>
+          Email me a sample
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="./tools/clean/" class="btn btn-ghost" data-magnetic data-link>Try the free spreadsheet cleaner</a>
       </div>
     </div>
   </section>
@@ -1335,7 +1422,7 @@
           <h3>Certifications</h3>
           <div class="chips">
             <span class="chip">Meta Python Programming (2025)</span>
-            <span class="chip">Automate the Boring Stuff with Python — Udemy (2025)</span>
+            <span class="chip">Automate the Boring Stuff with Python (Udemy, 2025)</span>
           </div>
         </div>
       </div>
@@ -1352,7 +1439,7 @@
         <div class="edu-main">
           <h3 class="edu-degree">B.Tech, Automation Systems Engineering Technology</h3>
           <p class="edu-school">McMaster University</p>
-          <p class="edu-meta">Hamilton, ON · Sep 2023 – Apr 2028</p>
+          <p class="edu-meta">Hamilton, ON · Sep 2023 to Apr 2028</p>
         </div>
         <div class="edu-course">
           <h4>Relevant Coursework</h4>
@@ -1374,7 +1461,7 @@
       <div class="reveal">
         <span class="eyebrow" style="justify-content:center;">Contact</span>
         <h2 class="section-title">Let's build something <em>reliable</em>.</h2>
-        <p class="contact-sub">Open to conversations about quantitative systems, automation, and backend engineering. The fastest way to reach me is email.</p>
+        <p class="contact-sub">Open to conversations about quantitative systems, automation and backend engineering, and to small freelance projects. The fastest way to reach me is email.</p>
         <div class="contact-cta">
           <a href="mailto:surendrd@mcmaster.ca" class="btn btn-primary" data-magnetic data-link>
             Get in touch
@@ -1421,7 +1508,7 @@
     </nav>
   </div>
   <div class="wrap" style="margin-top:1.5rem;text-align:center;">
-    <p class="copyright">&copy; <span id="year">2026</span> Dinusanth Surendran. Built from scratch — no template.</p>
+    <p class="copyright">&copy; <span id="year">2026</span> Dinusanth Surendran. Built from scratch, no template.</p>
   </div>
 </footer>
 

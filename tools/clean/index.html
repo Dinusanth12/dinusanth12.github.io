@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free Spreadsheet Cleaner | Dinusanth Surendran</title>
+<meta name="description" content="Paste messy data from Excel, Google Sheets or a CSV file and get a clean copy back: duplicates removed, dates and amounts fixed, names and emails tidied. Runs in your browser, your data never leaves the page." />
+<meta name="author" content="Dinusanth Surendran" />
+<meta name="theme-color" content="#0C0E12" />
+<link rel="canonical" href="https://dinusanth-portfolio.vercel.app/tools/clean/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Free Spreadsheet Cleaner" />
+<meta property="og:description" content="Paste messy spreadsheet data, get a clean copy back. Duplicates, dates, amounts, names and emails fixed in seconds. Runs in your browser." />
+<meta property="og:url" content="https://dinusanth-portfolio.vercel.app/tools/clean/" />
+<meta property="og:image" content="https://dinusanth-portfolio.vercel.app/og-clean.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Free Spreadsheet Cleaner by Dinusanth Surendran" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Free Spreadsheet Cleaner" />
+<meta name="twitter:description" content="Paste messy spreadsheet data, get a clean copy back. Runs in your browser." />
+<meta name="twitter:image" content="https://dinusanth-portfolio.vercel.app/og-clean.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%2334D39A'/%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Spreadsheet Cleaner",
+  "url": "https://dinusanth-portfolio.vercel.app/tools/clean/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+  "author": { "@type": "Person", "name": "Dinusanth Surendran", "url": "https://dinusanth-portfolio.vercel.app/" }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0C0E12; --surface: #14171C; --surface-2: #181C22;
+    --ink: #ECEFF3; --muted: #9aa3ad; --faint: #6b7079;
+    --line: rgba(236,239,243,0.09); --line-2: rgba(236,239,243,0.16);
+    --accent: #34D39A; --accent-deep: #1FB985; --accent-soft: rgba(52,211,154,0.14);
+    --serif: 'Fraunces', Georgia, serif; --sans: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    --radius: 16px; --ease: cubic-bezier(0.22,1,0.36,1);
+  }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body::before { content: ""; position: fixed; inset: -20% -10% auto; height: 520px; pointer-events: none;
+    background: radial-gradient(600px circle at 50% 0%, rgba(52,211,154,0.10), transparent 70%); }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 clamp(1.1rem, 4vw, 2.5rem); position: relative; }
+  header.wrap { padding-top: 1.4rem; padding-bottom: 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  main.wrap { padding-top: clamp(1.8rem, 6vw, 4rem); }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--serif); font-weight: 500; font-size: 1.05rem; text-decoration: none; }
+  .brand .mark { width: 12px; height: 12px; border-radius: 4px; background: var(--accent); }
+  .back { color: var(--muted); font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
+  @media (max-width: 520px) { .back .long { display: none; } }
+  .back:hover { color: var(--ink); }
+  .eyebrow { color: var(--accent); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.05; letter-spacing: -0.02em; margin-top: 0.8rem; }
+  h1 em { color: var(--accent); font-style: italic; font-weight: 400; }
+  .lead { color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.15rem); max-width: 60ch; margin-top: 1rem; }
+  .private { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.1rem; font-size: 0.85rem; color: var(--ink);
+    border: 1px solid rgba(52,211,154,0.3); background: var(--accent-soft); padding: 0.35rem 0.8rem; border-radius: 100px; }
+  .private svg { width: 15px; height: 15px; color: var(--accent); }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.1rem, 3vw, 1.8rem); margin-top: 1.6rem; }
+  .panel h2 { font-family: var(--serif); font-weight: 500; font-size: 1.3rem; }
+  .step { color: var(--accent); font-family: var(--serif); font-style: italic; margin-right: 0.45rem; }
+  textarea { width: 100%; min-height: 190px; margin-top: 1rem; resize: vertical; background: var(--bg); color: var(--ink);
+    border: 1px solid var(--line-2); border-radius: 11px; padding: 0.9rem 1rem; font: 0.88rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+  textarea:focus, select:focus, button:focus-visible, .btn:focus-visible, input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-top: 0.9rem; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; font: 600 0.92rem var(--sans); padding: 0.72rem 1.25rem; border-radius: 100px;
+    border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ease); }
+  .btn:hover { border-color: var(--ink); }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: #062418; border-color: var(--accent); }
+  .btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+  .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+  .hint { color: var(--faint); font-size: 0.85rem; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.55rem 1.2rem; margin-top: 1rem; }
+  .opt { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.92rem; color: var(--ink); cursor: pointer; }
+  .opt input { margin-top: 0.3rem; accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+  .opt small { display: block; color: var(--faint); font-size: 0.8rem; }
+  .datesel { margin-top: 1rem; font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  select { background: var(--bg); color: var(--ink); border: 1px solid var(--line-2); border-radius: 9px; padding: 0.45rem 0.7rem; font: inherit; }
+  .summary { list-style: none; margin-top: 1rem; display: grid; gap: 0.45rem; }
+  .summary li { display: flex; gap: 0.6rem; font-size: 0.95rem; color: var(--muted); }
+  .summary li b { color: var(--ink); font-weight: 600; }
+  .summary li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 0.55rem; }
+  .summary li.warn::before { background: #E8B44A; }
+  .stats { display: flex; flex-wrap: wrap; gap: 1.6rem; margin-top: 1rem; }
+  .stat b { display: block; font-family: var(--serif); font-size: 1.9rem; font-weight: 500; line-height: 1.1; }
+  .stat span { color: var(--faint); font-size: 0.82rem; }
+  .tablewrap { margin-top: 1.1rem; overflow: auto; max-height: 460px; border: 1px solid var(--line); border-radius: 11px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+  caption { text-align: left; padding: 0.6rem 0.8rem; color: var(--faint); font-size: 0.8rem; caption-side: bottom; }
+  th, td { padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--surface-2); font-weight: 600; z-index: 1; }
+  td.ch { background: rgba(52,211,154,0.13); color: #d8fbe9; }
+  .legend { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; color: var(--faint); }
+  .legend i { width: 14px; height: 14px; border-radius: 4px; background: rgba(52,211,154,0.25); border: 1px solid rgba(52,211,154,0.4); }
+  .hidden { display: none !important; }
+  .cta { margin-top: 1.6rem; display: grid; gap: 1rem; grid-template-columns: 1fr; align-items: center;
+    background: linear-gradient(135deg, rgba(52,211,154,0.12), rgba(52,211,154,0.03)); border: 1px solid rgba(52,211,154,0.25); }
+  @media (min-width: 760px) { .cta { grid-template-columns: 1fr auto; } }
+  .cta p { color: var(--muted); margin-top: 0.4rem; max-width: 58ch; }
+  .toast { position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%) translateY(20px); opacity: 0; transition: all 0.3s var(--ease);
+    background: var(--surface-2); border: 1px solid var(--line-2); padding: 0.6rem 1.1rem; border-radius: 100px; font-size: 0.9rem; pointer-events: none; }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+  footer.wrap { color: var(--faint); font-size: 0.85rem; padding-top: 2.4rem; padding-bottom: 2.8rem; }
+  footer a { color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="../../"><span class="mark" aria-hidden="true"></span>Dinusanth Surendran</a>
+  <a class="back" href="../../#freelance">Hire me<span class="long"> for bigger jobs</span></a>
+</header>
+
+<main class="wrap">
+  <span class="eyebrow">Free tool</span>
+  <h1>Spreadsheet <em>cleaner</em></h1>
+  <p class="lead">Paste messy data from Excel, Google Sheets or a CSV file and get a clean copy back. Duplicates go, dates and amounts get fixed, and names and emails come out consistent.</p>
+  <span class="private">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    Runs in your browser. Your data never leaves this page.
+  </span>
+
+  <section class="panel" aria-labelledby="s1">
+    <h2 id="s1"><span class="step">1</span>Add your data</h2>
+    <label for="input" class="hint" style="display:block;margin-top:0.4rem;">Copy cells in Excel or Google Sheets and paste them here, or open a CSV file.</label>
+    <textarea id="input" spellcheck="false" placeholder="First Name,Last Name,Email,Signup Date,Amount&#10;  JOHN ,smith,John.Smith@Example.com,03/14/2026,&quot;$1,200.50&quot;"></textarea>
+    <div class="row">
+      <label class="btn" for="file">Open a CSV file</label>
+      <input id="file" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" class="hidden" />
+      <button class="btn" id="sample" type="button">Try it with sample data</button>
+      <span class="hint" id="inputInfo"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="s2">
+    <h2 id="s2"><span class="step">2</span>Choose what to fix</h2>
+    <div class="opts" id="opts">
+      <label class="opt"><input type="checkbox" data-opt="header" checked /><span>First row is column names</span></label>
+      <label class="opt"><input type="checkbox" data-opt="spaces" checked /><span>Fix extra spaces<small>Leading, trailing and doubled spaces</small></span></label>
+      <label class="opt"><input type="checkbox" data-opt="duplicates" checked /><span>Remove duplicate rows<small>Ignores case and spacing</small></span></label>
+      <label class="opt"><input type="checkbox" data-opt="emptyRows" checked /><span>Remove empty rows</span></label>
+      <label class="opt"><input type="checkbox" data-opt="emptyCols" checked /><span>Remove empty columns</span></label>
+      <label class="opt"><input type="checkbox" data-opt="dates" checked /><span>Write every date the same way<small>As 2026-03-14, which every program reads</small></span></label>
+      <label class="opt"><input type="checkbox" data-opt="numbers" checked /><span>Turn amounts into plain numbers<small>$1,200.50 becomes 1200.50, (45) becomes -45</small></span></label>
+      <label class="opt"><input type="checkbox" data-opt="emails" checked /><span>Lowercase email addresses</span></label>
+      <label class="opt"><input type="checkbox" data-opt="names" checked /><span>Fix ALL CAPS and lowercase names<small>In name and city columns only</small></span></label>
+    </div>
+    <div class="datesel">
+      <label for="dayFirst">A date like 03/04/2026 means</label>
+      <select id="dayFirst">
+        <option value="0">March 4 (month first)</option>
+        <option value="1">3 April (day first)</option>
+      </select>
+      <span class="hint">Used only when the column itself does not make it clear.</span>
+    </div>
+    <div class="row" style="margin-top:1.3rem;">
+      <button class="btn btn-primary" id="go" type="button" disabled>Clean my data</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="result" aria-labelledby="s3" aria-live="polite">
+    <h2 id="s3"><span class="step">3</span>Your clean data</h2>
+    <div class="stats" id="stats"></div>
+    <ul class="summary" id="summary"></ul>
+    <div class="row">
+      <button class="btn btn-primary" id="download" type="button">Download CSV</button>
+      <button class="btn" id="copy" type="button">Copy for Excel or Sheets</button>
+      <span class="legend"><i aria-hidden="true"></i>Highlighted cells were changed</span>
+    </div>
+    <div class="tablewrap"><table id="preview"></table></div>
+  </section>
+
+  <section class="panel cta" aria-labelledby="cta">
+    <div>
+      <h2 id="cta">Need more than a quick clean?</h2>
+      <p>Merging a dozen files, a report that rebuilds itself every week, or data that needs real judgment. Send me a sample and I'll tell you what I'd build and the price before you commit.</p>
+    </div>
+    <a class="btn btn-primary" href="mailto:surendrd@mcmaster.ca?subject=Spreadsheet%20project">Email me a sample</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  Built by <a href="../../">Dinusanth Surendran</a>, a software developer in Toronto who builds systems that run themselves.
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="./clean.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var input = $("input"), go = $("go"), last = null, fileName = "data";
+
+  var SAMPLE = [
+    "First Name,Last Name,Email,Signup Date,Amount Paid,City,,Postal Code",
+    "  JOHN ,smith,John.Smith@Example.com,03/14/2026,\"$1,200.50\",toronto,,M5V 2T6",
+    "Maria,Garcia ,MARIA.G@EXAMPLE.COM,2026-02-01,$85,Hamilton,,L8S 4L8",
+    ",,,,,,,",
+    "John,Smith,john.smith@example.com,03/14/2026,1200.50,Toronto,,M5V 2T6",
+    "priya,patel,priya.patel@example.com,\"Jan 5, 2026\",(45.00),MISSISSAUGA,,L5B 1M2",
+    "Wei,Chen,  wei.chen@example.com,02/03/2026,\"2,300\",Toronto,,M4C 1B5",
+    "kevin,O'BRIEN,Kevin.OBrien@Example.com,5-Feb-26,$310.00,oakville,,L6J 2X1",
+    "Ana,Silva,ana.silva@example.com,unknown,40,Ottawa,,K1P 5G4"
+  ].join("\n");
+
+  function opts() {
+    var o = {};
+    document.querySelectorAll("[data-opt]").forEach(function (el) { o[el.getAttribute("data-opt")] = el.checked; });
+    o.dayFirst = $("dayFirst").value === "1";
+    return o;
+  }
+
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove("on"); }, 2200); }
+
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : (many || one + "s")); }
+
+  function updateInfo() {
+    var t = input.value;
+    go.disabled = !t.trim();
+    if (!t.trim()) { $("inputInfo").textContent = ""; return; }
+    var lines = t.split(/\r\n|\n|\r/).filter(function (l) { return l.trim(); }).length;
+    $("inputInfo").textContent = plural(lines, "line") + " ready";
+  }
+
+  function run() {
+    var text = input.value;
+    if (!text.trim()) return;
+    var delim = Cleaner.detectDelimiter(text);
+    var rows = Cleaner.parse(text, delim);
+    last = Cleaner.clean(rows, opts());
+    render(last);
+  }
+
+  function render(res) {
+    var r = res.report;
+    $("result").classList.remove("hidden");
+    $("stats").innerHTML = "";
+    [[r.rowsIn, "rows in"], [r.rowsOut, "rows out"], [r.rowsIn - r.rowsOut, "rows removed"]].forEach(function (s) {
+      var d = document.createElement("div"); d.className = "stat";
+      d.innerHTML = "<b></b><span></span>"; d.firstChild.textContent = s[0].toLocaleString(); d.lastChild.textContent = s[1];
+      $("stats").appendChild(d);
+    });
+    var items = [];
+    if (r.duplicates) items.push(["Removed ", plural(r.duplicates, "duplicate row"), ""]);
+    if (r.emptyRows) items.push(["Removed ", plural(r.emptyRows, "empty row"), ""]);
+    if (r.emptyCols) items.push(["Removed ", plural(r.emptyCols, "empty column"), ""]);
+    if (r.spaces) items.push(["Fixed spacing in ", plural(r.spaces, "cell"), ""]);
+    if (r.dates) items.push(["Rewrote ", plural(r.dates, "date"), " as YYYY-MM-DD (" + r.dateCols.join(", ") + ")"]);
+    if (r.numbers) items.push(["Turned ", plural(r.numbers, "amount"), " into plain numbers (" + r.numberCols.join(", ") + ")"]);
+    if (r.emails) items.push(["Lowercased ", plural(r.emails, "email address", "email addresses"), ""]);
+    if (r.names) items.push(["Fixed capitals in ", plural(r.names, "name"), ""]);
+    if (!items.length) items.push(["", "Nothing needed fixing", " with the options you picked."]);
+    $("summary").innerHTML = "";
+    items.forEach(function (it) {
+      var li = document.createElement("li"), span = document.createElement("span"), b = document.createElement("b");
+      span.appendChild(document.createTextNode(it[0])); b.textContent = it[1]; span.appendChild(b); span.appendChild(document.createTextNode(it[2]));
+      li.appendChild(span); $("summary").appendChild(li);
+    });
+    if (r.unreadDates) {
+      var w = document.createElement("li"); w.className = "warn";
+      w.textContent = plural(r.unreadDates, "date") + " could not be read and " + (r.unreadDates === 1 ? "was" : "were") + " left as typed. Check " + (r.unreadDates === 1 ? "it" : "them") + " by hand.";
+      $("summary").appendChild(w);
+    }
+    var t = $("preview"); t.innerHTML = "";
+    var max = 100, rows = res.rows, start = 0;
+    if (res.header && rows.length) {
+      var thead = t.createTHead(), hr = thead.insertRow();
+      rows[0].forEach(function (v) { var th = document.createElement("th"); th.scope = "col"; th.textContent = v; hr.appendChild(th); });
+      start = 1;
+    }
+    var tb = t.createTBody();
+    for (var i = start; i < rows.length && i < start + max; i++) {
+      var tr = tb.insertRow();
+      rows[i].forEach(function (v, c) { var td = tr.insertCell(); td.textContent = v; if (res.changed[i][c]) td.className = "ch"; });
+    }
+    var cap = t.createCaption();
+    var shown = Math.min(max, rows.length - start);
+    cap.textContent = shown < rows.length - start ? "Showing the first " + max + " of " + (rows.length - start).toLocaleString() + " rows. The download has all of them." : "Showing all " + plural(rows.length - start, "row") + ".";
+  }
+
+  input.addEventListener("input", updateInfo);
+  input.addEventListener("paste", function () { setTimeout(function () { updateInfo(); run(); }, 0); });
+  go.addEventListener("click", run);
+  document.querySelectorAll("[data-opt], #dayFirst").forEach(function (el) { el.addEventListener("change", function () { if (last) run(); }); });
+
+  $("sample").addEventListener("click", function () { input.value = SAMPLE; fileName = "sample"; updateInfo(); run(); });
+
+  $("file").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (/\.xlsx?$/i.test(f.name)) { toast("Excel files: copy the cells and paste them instead"); return; }
+    fileName = f.name.replace(/\.[^.]+$/, "") || "data";
+    var rd = new FileReader();
+    rd.onload = function () { input.value = String(rd.result); updateInfo(); run(); };
+    rd.readAsText(f);
+  });
+
+  $("download").addEventListener("click", function () {
+    if (!last) return;
+    var blob = new Blob(["﻿" + Cleaner.toDelimited(last.rows, ",")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = fileName + "-clean.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  $("copy").addEventListener("click", function () {
+    if (!last) return;
+    var tsv = last.rows.map(function (r) { return r.map(function (v) { return String(v).replace(/[\t\r\n]+/g, " "); }).join("\t"); }).join("\n");
+    var done = function () { toast("Copied. Paste it into Excel or Google Sheets."); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(tsv).then(done, fallback);
+    else fallback();
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = tsv; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (err) { toast("Copy failed. Use Download CSV instead."); }
+      ta.remove();
+    }
+  });
+
+  updateInfo();
+})();
+</script>
+</body>
+</html>
