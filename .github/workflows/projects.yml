@@ -1,0 +1,32 @@
+# Rebuilds the "Open-source tools" grid in index.html from the public GitHub repos every night.
+# A changed index.html is committed to main, and Vercel redeploys the site from that commit.
+name: Refresh projects from GitHub
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild the grid
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/build_projects.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet index.html; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Refresh open-source projects from GitHub"
+          git push
