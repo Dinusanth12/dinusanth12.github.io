@@ -90,6 +90,20 @@ background:var(--surface);transition:border-color .2s}
 .tile h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin-bottom:.35rem}
 .tile p{color:var(--muted);font-size:.93rem}
 .tile small{display:block;margin-top:.7rem;color:var(--faint);font-size:.78rem}
+.wide{max-width:1080px}
+.samples{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.sample{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+background:var(--surface);transition:border-color .2s,transform .2s}
+.sample:hover{border-color:var(--accent);transform:translateY(-2px)}
+.sample img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line)}
+.sample div{padding:.85rem 1rem}
+.sample b{display:block;font-weight:600}
+.sample span{color:var(--muted);font-size:.9rem}
+ul.plain{list-style:none;display:grid;gap:.55rem}
+ul.plain li{padding-left:1.4rem;position:relative;color:var(--muted)}
+.page-wide header.top .wrap,.page-wide footer .wrap{max-width:1080px}
+.wide .ideas{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+ul.plain li::before{content:"";position:absolute;left:0;top:.62em;width:.5rem;height:.5rem;border-radius:2px;background:var(--accent)}
 ol.flow li,.try li,.idea,.tile{min-width:0}
 pre{max-width:100%}
 @media (max-width:560px){td:first-child{white-space:normal;padding-right:.8rem}.top nav a:first-child,.top nav a:last-child{display:none}

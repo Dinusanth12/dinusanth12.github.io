@@ -511,6 +511,15 @@
   }
   .hire-steps b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 0.15rem; }
   .hire-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: clamp(2rem, 4vw, 2.8rem); }
+  .card.nl-sample { display: block; text-decoration: none; color: inherit; padding: 0; overflow: hidden; }
+  .nl-sample img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); transition: transform 0.6s var(--ease); }
+  .nl-sample:hover img { transform: scale(1.03); }
+  .nl-sample .card-title, .nl-sample .card-desc { padding: 0 clamp(1.1rem, 2vw, 1.4rem); }
+  .nl-sample .card-title { margin-top: 1rem; }
+  .nl-sample .card-desc { padding-bottom: 1.2rem; }
+  .nl-also { margin-top: 1.4rem; color: var(--faint); font-size: 0.92rem; }
+  .nl-also a { color: var(--muted); }
+  .nl-also a:hover { color: var(--accent); }
   @keyframes pulse {
     0% { box-shadow: 0 0 0 0 rgba(52,211,154,0.5); }
     70% { box-shadow: 0 0 0 9px rgba(52,211,154,0); }
@@ -997,7 +1006,7 @@
         <a href="#experience" data-link>Experience</a>
         <a href="#projects" data-link>Projects</a>
         <a href="projects/" data-link>How it works</a>
-        <a href="#freelance" data-link>Freelance</a>
+        <a href="#nexlane" data-link>NexLane</a>
         <a href="#skills" data-link>Skills</a>
       </div>
       <a href="mailto:surendrd@mcmaster.ca" class="btn btn-ghost" data-magnetic data-link>Get in touch</a>
@@ -1016,7 +1025,7 @@
     <a href="#experience" style="--i:1" data-link>Experience</a>
     <a href="#projects" style="--i:2" data-link>Projects</a>
     <a href="projects/" style="--i:3" data-link>How it works</a>
-    <a href="#freelance" style="--i:4" data-link>Freelance</a>
+    <a href="#nexlane" style="--i:4" data-link>NexLane</a>
     <a href="#skills" style="--i:5" data-link>Skills</a>
     <a href="mailto:surendrd@mcmaster.ca" class="mobile-menu-cta" style="--i:6" data-link>Get in touch</a>
   </nav>
@@ -1047,7 +1056,7 @@
       </p>
       <div class="status reveal">
         <span class="pulse" aria-hidden="true"></span>
-        Currently: <b>Seeking Summer 2027 internships</b> <span class="status-sep" aria-hidden="true"></span> <a href="#freelance" class="status-link" data-link>Open to freelance work</a>
+        Currently: <b>Seeking Summer 2027 internships</b> <span class="status-sep" aria-hidden="true"></span> <a href="#nexlane" class="status-link" data-link>Building websites with NexLane</a>
       </div>
       <div class="hero-cta reveal">
         <a href="mailto:surendrd@mcmaster.ca" class="btn btn-primary" data-magnetic data-link>
@@ -1195,11 +1204,11 @@
         <article class="card card-featured reveal" data-cursor-text="View">
           <i class="card-border" aria-hidden="true"></i>
           <div class="card-top">
-            <h3 class="card-title">NexLane: Autonomous Outreach Platform</h3>
+            <h3 class="card-title">NexLane: Websites for Local Businesses</h3>
             <span class="card-date">2026</span>
           </div>
           <p class="card-desc">
-            A full-stack product that automatically generates a real, hosted demo website for a local business, then runs a guardrailed cold-email engine that delivers it. Built the site generator, the autonomous scheduling engine, Gmail OAuth sending, Stripe payments, Telegram alerts, a Google-login admin console, and the SQLite/Drizzle data layer, end to end.
+            A full-stack product that turns a few details about a local business into a real, finished website, with layouts, fonts and copy chosen per trade. Built the site generator, the scheduling engine, Gmail OAuth sending, Stripe payments, Telegram alerts, a Google-login admin console and the SQLite/Drizzle data layer, end to end.
           </p>
           <div class="pills">
             <span class="pill">Site generator</span>
@@ -1211,11 +1220,11 @@
             <span class="tag">Next.js 14</span><span class="tag">TypeScript</span><span class="tag">Drizzle / SQLite</span><span class="tag">Tailwind</span><span class="tag">Node</span>
           </div>
           <div class="card-foot">
-            <a href="https://nexlane.dev" target="_blank" rel="noopener noreferrer" class="card-link" data-link data-cursor-text="Open" aria-label="Visit nexlane.dev">
-              nexlane.dev
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            <a href="./nexlane/" class="card-link" data-link data-cursor-text="Open" aria-label="See NexLane and its sample sites">
+              See NexLane and sample sites
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <span class="card-date" style="display:block;margin-top:0.5rem;">Private build · live demo on request</span>
+            <span class="card-date" style="display:block;margin-top:0.5rem;">App code is private · sample sites are public</span>
           </div>
         </article>
 
@@ -1402,11 +1411,11 @@
             <span class="card-date">2026</span>
           </div>
           <p class="card-desc">
-            A match-prediction system combining Elo ratings, Dixon-Coles Poisson goal modeling, and 12+ calibrated signals (form, head-to-head, squad value, injuries, coach, weather, altitude, travel/jet-lag, market odds) into a CLI that forecasts 1X2 outcomes, xG, and secondary stats (shots, corners, cards) for all 48 nations. Integrates free/optional APIs (Transfermarkt, Open-Meteo, ESPN, The Odds API) with caching, walk-forward backtesting, and per-factor breakdowns.
+            Pick any two of the 48 nations and get the likely scoreline, win, draw and loss chances, three-plus goals and clean-sheet chances, a shots, corners and cards forecast and a simulated match timeline. Elo ratings feed a Dixon-Coles score model, nudged by form, head-to-head, squad value, injuries, coach, weather, altitude and travel. Marked against the real tournament: 67% of results called and a lower log loss (0.757) than a walk-forward Elo baseline (0.851). CLI plus a Streamlit dashboard.
           </p>
           <div class="pills">
             <span class="pill">Elo + Dixon-Coles</span>
-            <span class="pill">12+ signals</span>
+            <span class="pill">67% of results called</span>
             <span class="pill">48 nations</span>
           </div>
           <div class="tags">
@@ -1475,67 +1484,51 @@
     </div>
   </section>
 
-  <!-- ============================ FREELANCE ============================ -->
-  <section id="freelance">
+  <!-- ============================ NEXLANE (freelance) ============================ -->
+  <section id="nexlane">
+    <span id="freelance" aria-hidden="true"></span>
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">Freelance</span>
-        <h2 class="section-title">Hand me the <em>tedious</em> part.</h2>
-        <p class="section-sub">Small, fixed-price projects for businesses and teams. Send a sample of the problem and I'll reply with what I would build, how long it takes and the price, before you commit to anything.</p>
+        <span class="eyebrow">Freelance &middot; NexLane</span>
+        <h2 class="section-title">Websites for local businesses, <em>built first</em>.</h2>
+        <p class="section-sub">NexLane is my web studio and the software behind it. Tell me about your business and I'll send you a working draft of your new site to look over before you decide anything, with a fixed price before anything goes live.</p>
       </div>
 
       <div class="hire-grid" data-stagger>
-        <article class="card reveal">
-          <span class="hire-num">01</span>
-          <h3 class="card-title">Spreadsheet cleanup and automation</h3>
-          <p class="card-desc">Messy exports, duplicate rows, broken dates, ten files that should be one. I clean the data and set up a script or formulas so next week's report builds itself.</p>
-          <div class="pills"><span class="pill">1,000+ records a week cleaned at RBC</span></div>
-          <div class="tags"><span class="tag">CSV</span><span class="tag">Excel files</span><span class="tag">Google Sheets</span><span class="tag">Python</span></div>
-          <div class="card-foot">
-            <a href="./tools/clean/" class="card-link" data-link data-cursor-text="Open">Try the free cleaner <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <span class="hire-num">02</span>
-          <h3 class="card-title">Scripts and data pipelines</h3>
-          <p class="card-desc">A job that pulls data from an API or a database, cleans it and drops it where you need it, on a schedule. It ships with tests, so it keeps working after I hand it over.</p>
-          <div class="pills"><span class="pill">60% less manual QA after a CI/CD rewrite</span></div>
-          <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Bash</span><span class="tag">CI/CD</span></div>
-          <div class="card-foot">
-            <a href="https://dinusanth12.github.io/market-events-lab/" target="_blank" rel="noopener noreferrer" class="card-link" data-link data-cursor-text="Open">See a study that runs daily <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <span class="hire-num">03</span>
-          <h3 class="card-title">Dashboards and internal tools</h3>
-          <p class="card-desc">A small web app your team opens in a browser: the charts, filters and numbers you check every morning, in one place instead of five tabs.</p>
-          <div class="pills"><span class="pill">Options pricing platform with live Greeks</span></div>
-          <div class="tags"><span class="tag">FastAPI</span><span class="tag">Streamlit</span><span class="tag">Plotly</span><span class="tag">PostgreSQL</span></div>
-          <div class="card-foot">
-            <a href="https://github.com/Dinusanth12/enterprise-options-trading-platform" target="_blank" rel="noopener noreferrer" class="card-link" data-link data-cursor-text="Open">See the options platform <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-          </div>
-        </article>
+        <a class="card nl-sample reveal" href="./nexlane/sites/harbourline-plumbing/" data-link data-cursor-text="Open">
+          <img src="./nexlane/img/harbourline-plumbing.jpg" alt="Home page of the Harbourline Plumbing sample site" loading="lazy" width="960" height="600" />
+          <h3 class="card-title">Harbourline Plumbing</h3>
+          <p class="card-desc">Plumber, Hamilton. A made-up business, built by NexLane exactly as it builds real ones.</p>
+        </a>
+        <a class="card nl-sample reveal" href="./nexlane/sites/juniper-barber-co/" data-link data-cursor-text="Open">
+          <img src="./nexlane/img/juniper-barber-co.jpg" alt="Home page of the Juniper Barber Co. sample site" loading="lazy" width="960" height="600" />
+          <h3 class="card-title">Juniper Barber Co.</h3>
+          <p class="card-desc">Barbershop, Toronto. A made-up business, built by NexLane exactly as it builds real ones.</p>
+        </a>
+        <a class="card nl-sample reveal" href="./nexlane/sites/maple-and-ember-kitchen/" data-link data-cursor-text="Open">
+          <img src="./nexlane/img/maple-and-ember-kitchen.jpg" alt="Home page of the Maple &amp; Ember Kitchen sample site" loading="lazy" width="960" height="600" />
+          <h3 class="card-title">Maple &amp; Ember Kitchen</h3>
+          <p class="card-desc">Restaurant, Mississauga. A made-up business, built by NexLane exactly as it builds real ones.</p>
+        </a>
       </div>
 
       <ol class="hire-steps reveal">
-        <li><b>Send a sample.</b> Email the file or describe the task, with anything private removed.</li>
-        <li><b>Get a fixed price.</b> A plain-English plan of what I'd build, how long it takes and what it costs.</li>
-        <li><b>Check it, keep it.</b> You test the result, then get the files and a short guide to running them.</li>
+        <li><b>Tell me about the business.</b> Name, services, the area you serve, and any photos of your own work.</li>
+        <li><b>Look at a working draft.</b> A real, clickable site. Ask for changes until it feels right.</li>
+        <li><b>Go live.</b> I connect your domain, hosting and SSL. Updates after that are an email away.</li>
       </ol>
 
       <div class="hire-cta reveal">
-        <a href="mailto:surendrd@mcmaster.ca?subject=Freelance%20project" class="btn btn-primary" data-magnetic data-link>
-          Email me a sample
+        <a href="./nexlane/" class="btn btn-primary" data-magnetic data-link>
+          See NexLane
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="./tools/clean/" class="btn btn-ghost" data-magnetic data-link>Try the free spreadsheet cleaner</a>
+        <a href="mailto:surendrd@mcmaster.ca?subject=NexLane%20website" class="btn btn-ghost" data-magnetic data-link>Ask for a draft of your site</a>
       </div>
+      <p class="nl-also reveal">Data work instead? Try the <a href="./tools/clean/" data-link>free spreadsheet cleaner</a> or <a href="mailto:surendrd@mcmaster.ca?subject=Freelance%20project" data-link>email me the problem</a>.</p>
     </div>
   </section>
 
-  <!-- ============================ SKILLS ============================ -->
   <section id="skills">
     <div class="wrap">
       <div class="section-head reveal">

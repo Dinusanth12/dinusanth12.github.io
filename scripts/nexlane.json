@@ -1,0 +1,29 @@
+{
+  "title": "NexLane: websites for local businesses",
+  "tagline": "Tell me about your business and I'll send you a working draft of your new site to look over before you decide anything. No templates you've seen a hundred times, and no stock photos.",
+  "email_subject": "NexLane website",
+  "included": [
+    {"name": "A site built for your trade", "text": "Layout, colours, fonts and wording picked for what you do. A plumber's site reads differently from a barber's."},
+    {"name": "Works on every phone", "text": "Built mobile first, because that's where most of your customers will find you."},
+    {"name": "Found on Google", "text": "Local search basics done properly: page titles, your service area, fast loading and clean markup."},
+    {"name": "Hosting, domain and SSL", "text": "I set up the address, the hosting and the padlock, so there's nothing technical for you to manage."},
+    {"name": "Updates by email", "text": "New hours, a new service, a seasonal special: send a message and it's changed."},
+    {"name": "Bigger sites when you need them", "text": "Extra pages for services, gallery and FAQ, a booking section, and your Google Business details."}
+  ],
+  "steps": [
+    {"name": "Tell me about the business", "text": "Name, what you offer, the area you serve, and any photos of your own work you'd like on it."},
+    {"name": "Look at a working draft", "text": "You get a link to a real, clickable draft of your site. Ask for changes until it feels right."},
+    {"name": "Go live", "text": "Once you're happy, I connect your domain and hosting. You get a fixed price before any of that starts."}
+  ],
+  "samples": [
+    {"slug": "harbourline-plumbing", "name": "Harbourline Plumbing", "kind": "Plumber, Hamilton"},
+    {"slug": "juniper-barber-co", "name": "Juniper Barber Co.", "kind": "Barbershop, Toronto"},
+    {"slug": "maple-and-ember-kitchen", "name": "Maple & Ember Kitchen", "kind": "Restaurant, Mississauga"}
+  ],
+  "engine": [
+    "Per-industry layouts, typography and service copy, so no two trades look alike",
+    "Only the business's own photos; sections without real photos are left out rather than padded",
+    "Drafts stay hidden from search engines until the owner says yes",
+    "Next.js 14, TypeScript, Tailwind and a SQLite data layer behind the scenes"
+  ]
+}

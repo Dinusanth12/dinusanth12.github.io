@@ -433,13 +433,18 @@
       "Python",
       "NumPy",
       "pandas",
-      "SciPy"
+      "SciPy",
+      "Streamlit"
     ],
-    "minute": "A Dixon-Coles goal model and Elo ratings are blended with form, squad and context signals into win, draw and loss probabilities for any two nations. With the tournament over it was scored on 100 of the 104 matches: log loss 0.757 against 0.851 for a walk-forward Elo baseline, and 67% of results called.",
+    "minute": "Elo ratings feed a Dixon-Coles score model, nudged by form, squad and context signals, and every forecast is read off one grid of scoreline chances: the likely score, win, draw and loss, three or more goals, clean sheets. With the tournament over it was scored on 100 of the 104 matches: log loss 0.757 against 0.851 for a walk-forward Elo baseline, and 67% of results called.",
     "try": [
       {
-        "text": "Install it and predict a fixture.",
-        "code": "pip install -e .\npython -c \"from main import predict; print(predict(team_a='USA', team_b='Paraguay'))\""
+        "text": "Install it and forecast a match the way it looked before kickoff.",
+        "code": "pip install -e \".[gui]\"\npython cli.py \"Brazil vs Morocco\" --forward"
+      },
+      {
+        "text": "Open the dashboard.",
+        "code": "python cli.py --gui"
       },
       {
         "text": "Rebuild the 2026 scorecard.",
@@ -449,19 +454,23 @@
     "flow": [
       {
         "name": "Ingest",
-        "text": "Results history, fixtures and context data, cached locally."
+        "text": "Fixtures, results since 1872, Elo, Transfermarkt squads and ESPN match stats, cached locally."
       },
       {
-        "name": "Features",
-        "text": "Rolling form, ratings and goal rates for each side."
+        "name": "Rate",
+        "text": "Elo plus a squad-strength tilt capped at 100 points, so a rich squad nudges the forecast but never overrides results."
       },
       {
-        "name": "Models",
-        "text": "Dixon-Coles models the goals each side scores, with a correction for low scores, and Elo (plus a Bayesian Elo variant) rates team strength. The predictor blends them."
+        "name": "Expected goals",
+        "text": "The rating gap sets goal supremacy and the total separately; form, rest, travel, weather and the rest move them by a few percent."
       },
       {
-        "name": "Calibrate",
-        "text": "Probabilities are checked with calibration curves, Brier score and ranked probability score."
+        "name": "Score grid",
+        "text": "Dixon-Coles turns the two expected-goal numbers into a chance for every scoreline. Likely scores and goal chances are sums over that grid."
+      },
+      {
+        "name": "Check",
+        "text": "Walk-forward backtests with log loss, Brier score and ranked probability score against an Elo-only baseline."
       }
     ],
     "ideas": [
@@ -477,26 +486,30 @@
     "files": [
       [
         "models/predictor.py",
-        "the blended match model"
+        "the match model"
+      ],
+      [
+        "models/score_probs.py",
+        "goal chances read off the score grid"
       ],
       [
         "calibration/",
-        "the Elo engine, goal rate fits and score calibration"
-      ],
-      [
-        "features/",
-        "Elo, form and context features"
+        "the Elo engine, goal rate fits and Dixon-Coles helpers"
       ],
       [
         "factors/",
-        "team and squad signals"
+        "the small regularized adjustments"
+      ],
+      [
+        "gui/app.py",
+        "the Streamlit dashboard"
       ],
       [
         "backtest/scorecard.py",
         "the 2026 World Cup scorecard"
       ]
     ],
-    "tests": "pytest suite on the models, features and backtest, run in CI on every push."
+    "tests": "An offline pytest suite on the model core, features and scorecard, run in CI on every push, plus an end-to-end smoke test."
   },
   {
     "slug": "enterprise-options-trading-platform",

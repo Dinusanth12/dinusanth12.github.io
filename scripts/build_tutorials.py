@@ -1,7 +1,8 @@
-"""Build the "How it works" pages from scripts/tutorials.json.
+"""Build the "How it works" pages from scripts/tutorials.json, plus the NexLane page.
 
 One page per project at projects/<slug>/index.html, an index at projects/index.html,
-and sitemap.xml for the whole site. Pages share the portfolio's colours and type.
+nexlane/index.html from scripts/nexlane.json, and sitemap.xml for the whole site.
+Pages share the portfolio's colours and type.
 
     python scripts/build_tutorials.py           # write the pages
     python scripts/build_tutorials.py --check   # exit 1 if any page is out of date (CI)
@@ -23,6 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(__file__).resolve().parent / "tutorials.json"
 OUT = ROOT / "projects"
+NEXLANE = Path(__file__).resolve().parent / "nexlane.json"
+CONTACT = "surendrd@mcmaster.ca"
 SITE = "https://dinusanth12.github.io/"       # the one place the live address is written
 STATSBOMB_LOGO = ("https://raw.githubusercontent.com/statsbomb/open-data/master/img/"
                   "SB%20-%20Icon%20Lockup%20-%20Colour%20positive.png")
@@ -102,6 +105,20 @@ background:var(--surface);transition:border-color .2s}
 .tile h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin-bottom:.35rem}
 .tile p{color:var(--muted);font-size:.93rem}
 .tile small{display:block;margin-top:.7rem;color:var(--faint);font-size:.78rem}
+.wide{max-width:1080px}
+.samples{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.sample{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+background:var(--surface);transition:border-color .2s,transform .2s}
+.sample:hover{border-color:var(--accent);transform:translateY(-2px)}
+.sample img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line)}
+.sample div{padding:.85rem 1rem}
+.sample b{display:block;font-weight:600}
+.sample span{color:var(--muted);font-size:.9rem}
+ul.plain{list-style:none;display:grid;gap:.55rem}
+ul.plain li{padding-left:1.4rem;position:relative;color:var(--muted)}
+.page-wide header.top .wrap,.page-wide footer .wrap{max-width:1080px}
+.wide .ideas{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+ul.plain li::before{content:"";position:absolute;left:0;top:.62em;width:.5rem;height:.5rem;border-radius:2px;background:var(--accent)}
 ol.flow li,.try li,.idea,.tile{min-width:0}
 pre{max-width:100%}
 @media (max-width:560px){td:first-child{white-space:normal;padding-right:.8rem}.top nav a:first-child,.top nav a:last-child{display:none}
@@ -237,9 +254,62 @@ def index(items: list[dict]) -> str:
 """ + footer() + "</body>\n</html>\n")
 
 
+def nexlane_page(n: dict) -> str:
+    up = "../"
+    mail = f"mailto:{CONTACT}?subject=" + n["email_subject"].replace(" ", "%20")
+    samples = "".join(
+        f'<a class="sample" href="sites/{E(x["slug"])}/"><img src="img/{E(x["slug"])}.jpg" '
+        f'alt="Home page of the {E(x["name"])} sample site" loading="lazy" width="960" height="600">'
+        f'<div><b>{E(x["name"])}</b><span>{E(x["kind"])}, made-up business</span></div></a>'
+        for x in n["samples"])
+    included = "".join(f'<div class="idea"><b>{E(i["name"])}</b><span>{E(i["text"])}</span></div>'
+                       for i in n["included"])
+    steps = "".join(f'<li><b>{E(i["name"])}</b><span>{E(i["text"])}</span></li>' for i in n["steps"])
+    engine = "".join(f"<li>{E(x)}</li>" for x in n["engine"])
+    return (head(n["title"] + " | Dinusanth Surendran", n["tagline"], "nexlane/") + '<body class="page-wide">\n' + topbar(up)
+            + f"""<main>
+<div class="wrap wide">
+  <div class="hero">
+    <span class="eyebrow">Freelance &middot; NexLane</span>
+    <h1>Websites for local businesses, built first.</h1>
+    <p class="tagline">{E(n["tagline"])}</p>
+    <div class="links">
+      <a class="btn primary" href="{E(mail)}">Ask for a draft of your site</a>
+      <a class="btn" href="#samples">See sample sites</a>
+    </div>
+  </div>
+  <section id="samples">
+    <h2>Sample sites</h2>
+    <p class="lead">Three sites made by NexLane's generator for made-up businesses, exactly as it builds them. Phone numbers and addresses are fake. Click through; every page works.</p>
+    <div class="samples" style="margin-top:1.2rem">{samples}</div>
+  </section>
+  <section>
+    <h2>What you get</h2>
+    <div class="ideas">{included}</div>
+  </section>
+  <section>
+    <h2>How it works</h2>
+    <ol class="flow">{steps}</ol>
+  </section>
+  <section>
+    <h2>Under the hood</h2>
+    <p class="lead">NexLane is software I wrote: it turns a few details about a business into a finished site.</p>
+    <ul class="plain" style="margin-top:1rem">{engine}</ul>
+    <p class="note">The app's code is private. The sample sites above are its real output.</p>
+  </section>
+  <section>
+    <h2>Start with a draft</h2>
+    <p class="lead">Email the name of your business and what you do. You'll get a working draft to look at, and a fixed price before anything goes live.</p>
+    <div class="links"><a class="btn primary" href="{E(mail)}">Email {E(CONTACT)}</a><a class="btn" href="{up}#projects">See my other work</a></div>
+  </section>
+</div>
+</main>
+""" + footer() + "</body>\n</html>\n")
+
+
 def sitemap(items: list[dict]) -> str:
     today = date.today().isoformat()
-    paths = ["", "tools/clean/", "projects/"] + [f"projects/{t['slug']}/" for t in items]
+    paths = ["", "nexlane/", "tools/clean/", "projects/"] + [f"projects/{t['slug']}/" for t in items]
     rows = "\n".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod></url>" for p in paths)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "\n</urlset>\n")
@@ -247,7 +317,8 @@ def sitemap(items: list[dict]) -> str:
 
 def outputs() -> dict[Path, str]:
     items = [t for t in json.loads(DATA.read_text(encoding="utf-8")) if t.get("public", True)]
-    out: dict[Path, str] = {OUT / "index.html": index(items), ROOT / "sitemap.xml": sitemap(items)}
+    out: dict[Path, str] = {OUT / "index.html": index(items), ROOT / "sitemap.xml": sitemap(items),
+                            ROOT / "nexlane" / "index.html": nexlane_page(json.loads(NEXLANE.read_text(encoding="utf-8")))}
     for i, t in enumerate(items):
         prev = items[i - 1] if i > 0 else None
         nxt = items[i + 1] if i + 1 < len(items) else None
@@ -279,7 +350,7 @@ def main(argv: list[str] | None = None) -> int:
     for p, s in want.items():
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(s, encoding="utf-8", newline="\n")
-    print(f"wrote {len(want) - 2} walkthroughs, the index and sitemap.xml; removed {len(stale)} stale")
+    print(f"wrote {len(want) - 3} walkthroughs, the index, the NexLane page and sitemap.xml; removed {len(stale)} stale")
     return 0
 
 
