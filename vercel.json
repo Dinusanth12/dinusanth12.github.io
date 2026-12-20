@@ -6,6 +6,7 @@
   "outputDirectory": ".",
   "redirects": [
     { "source": "/", "destination": "https://dinusanth12.github.io/", "permanent": true },
+    { "source": "/:path*/", "destination": "https://dinusanth12.github.io/:path*/", "permanent": true },
     { "source": "/:path*", "destination": "https://dinusanth12.github.io/:path*", "permanent": true }
   ]
 }
