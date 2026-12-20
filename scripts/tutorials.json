@@ -1,0 +1,860 @@
+[
+  {
+    "slug": "market-radar",
+    "title": "Market Radar",
+    "tagline": "A stock and ETF watcher that runs itself on GitHub Actions every weekday evening.",
+    "repo": null,
+    "live": null,
+    "private_note": "The repo is private because the market data is licensed for personal use. This page explains how it works.",
+    "stack": [
+      "JavaScript",
+      "Node 22",
+      "GitHub Actions",
+      "Alpaca API",
+      "SEC EDGAR"
+    ],
+    "minute": "Five less obvious stocks (Virtu, Symbotic, Rocket Lab, Astera Labs, Duolingo) are watched next to 24 ETFs: the big indexes, all 11 sectors, bonds, gold and the dollar. After each US close a workflow pulls prices, works out trend, momentum and volatility, sorts everything by return per unit of risk and rewrites a report. When something actually changes, like a stock crossing its 200-day average, it opens an issue that pings my phone.",
+    "try": [
+      {
+        "text": "Ask it about any tickers by commenting on the pinned issue. It replies with the same analysis in about a minute.",
+        "code": "/compare AMD TSM NVDA AAPL MSFT"
+      },
+      {
+        "text": "Or run it on your own machine with Alpaca paper keys in the environment.",
+        "code": "npm test\nnpm run radar"
+      }
+    ],
+    "flow": [
+      {
+        "name": "Schedule",
+        "text": "Actions starts the watch workflow at 5:20 pm New York time. A second try later that evening does nothing if the first worked."
+      },
+      {
+        "name": "Fetch",
+        "text": "Prices for all 29 symbols come from Alpaca in one request. VIX comes from Cboe, yields from the US Treasury, filings and earnings dates from SEC EDGAR. A failed source is reported, not fatal."
+      },
+      {
+        "name": "Measure",
+        "text": "Trend, momentum, relative strength, volatility, the market backdrop and sector rotation, compared with the last run's saved state."
+      },
+      {
+        "name": "Rank",
+        "text": "Every ticker sorted by Sharpe ratio, a risk against return chart with the efficient frontier, and four portfolio mixes scored on six months they never saw."
+      },
+      {
+        "name": "Alert",
+        "text": "Only changes fire: a 200-day cross, a new 52-week high or low, a move past 2.5 times normal, a new filing, earnings entering the 7-day window."
+      }
+    ],
+    "ideas": [
+      {
+        "name": "Out of sample or it didn't happen",
+        "text": "The best-in-hindsight portfolio always looks great. Each mix is refitted on older data and scored on the last six months, which shows how much of that shine was hindsight."
+      },
+      {
+        "name": "A paper trader with a phone button",
+        "text": "An RSI(2) pullback rule on SPY, QQQ, IWM and DIA proposes trades as GitHub issues. A yes from my phone places the order on an Alpaca paper account. No real money moves."
+      },
+      {
+        "name": "A strategy lab that keeps score of its own attempts",
+        "text": "New trading rules are registered before they are tested, then judged on data they never saw. A deflated Sharpe ratio counts every rule ever tried, so trying more ideas makes the bar higher, not lower. So far no challenger has beaten the original rule."
+      }
+    ],
+    "files": [
+      [
+        "src/run.js",
+        "the daily run: fetch, analyze, write the report, open alerts"
+      ],
+      [
+        "src/riskreturn.js",
+        "Sharpe ranking, frontier, the four mixes and their out of sample scores"
+      ],
+      [
+        "src/compare.js",
+        "the /compare command"
+      ],
+      [
+        "src/trader.js",
+        "paper trade proposals and the yes or no relay"
+      ],
+      [
+        "src/lab.js",
+        "the pre-registered strategy lab"
+      ],
+      [
+        "src/significance.js",
+        "probabilistic and deflated Sharpe ratios, bootstrap intervals"
+      ],
+      [
+        ".github/workflows/",
+        "watch, compare, trade, backtest and CI"
+      ]
+    ],
+    "tests": "Node's built-in test runner, 84 tests on fixture data with no network: indicators against hand-worked values, the backtester's cash and cost accounting, the lab's verdict rules and the significance maths.",
+    "note": "Research and paper trading only. Nothing here is investment advice."
+  },
+  {
+    "slug": "big-nights",
+    "title": "Big Nights",
+    "tagline": "A Liverpool and Barcelona fan's scouting room, drawn from StatsBomb's free event data.",
+    "repo": "https://github.com/Dinusanth12/big-nights",
+    "live": "https://dinusanth12.github.io/big-nights/",
+    "public": false,
+    "stack": [
+      "JavaScript",
+      "Node 22",
+      "SVG",
+      "GitHub Actions",
+      "GitHub Pages"
+    ],
+    "minute": "Pick a squad of favourites from both clubs and open a player's file: every number per 90 minutes, set against everyone who played his position at the same tournaments, plus his shot map and his least likely goal. Below that sit the seven European finals the two clubs played that StatsBomb has released, Messi's full La Liga shot record, and Liverpool's 2015/16 season either side of Klopp's arrival.",
+    "try": [
+      {
+        "text": "Open the live site, tap a player on the team sheet, then pick any two players in the head to head.",
+        "code": null
+      },
+      {
+        "text": "Build it yourself. The first build downloads about 870 match files and caches them.",
+        "code": "npm test\nnpm run build"
+      }
+    ],
+    "flow": [
+      {
+        "name": "Fetch",
+        "text": "A script reads StatsBomb's public open data repository and caches each match file locally."
+      },
+      {
+        "name": "Check",
+        "text": "The build counts goals from the event data and refuses to finish if they don't match the final score StatsBomb records."
+      },
+      {
+        "name": "Scout",
+        "text": "Minutes come from lineup position spans. Every action becomes a per 90 count, and each player is compared with peers in his position group who played at least 270 minutes."
+      },
+      {
+        "name": "Draw",
+        "text": "Pitches, shot maps, xG races and passing networks are hand-written SVG. There is no chart library."
+      },
+      {
+        "name": "Deploy",
+        "text": "GitHub Actions builds the page and deploys only the finished charts, because the data terms forbid redistributing the raw files."
+      }
+    ],
+    "ideas": [
+      {
+        "name": "Raw numbers, not ratings",
+        "text": "Each strip shows a player's actual per 90 value as a dot among his peers, with the median marked. You see where he sits without a made-up score."
+      },
+      {
+        "name": "Position from the data",
+        "text": "A player's comparison group comes from where he actually played those minutes, not from a label typed into the config, so a winger who spent a tournament up front is measured against forwards."
+      },
+      {
+        "name": "Memory stays flat",
+        "text": "About 300 tournament matches are scouted by streaming four files at a time, so the build never holds the whole dataset in memory."
+      }
+    ],
+    "files": [
+      [
+        "scripts/fetch.mjs",
+        "downloads and caches StatsBomb files"
+      ],
+      [
+        "scripts/build.mjs",
+        "checks scores, scouts the tournaments, writes dist/index.html"
+      ],
+      [
+        "src/stats.js",
+        "shots, goals, xG race, passing networks, season rollups"
+      ],
+      [
+        "src/scout.js",
+        "minutes from lineups, per 90 counts, position groups, peer sets"
+      ],
+      [
+        "src/squadpage.js",
+        "the team sheet, scouting files and head to head"
+      ],
+      [
+        "src/svg.js",
+        "the pitch and every chart"
+      ]
+    ],
+    "tests": "25 tests on small fixture matches, no network needed: minutes from substitutions, progressive passes, expected assists traced through key passes, peer selection and the score check.",
+    "note": "Data from StatsBomb open data. An unofficial fan project, not affiliated with Liverpool FC, FC Barcelona or StatsBomb.",
+    "statsbomb": true
+  },
+  {
+    "slug": "market-events-lab",
+    "title": "Market Events Lab",
+    "tagline": "Open research on how calendar events and news move stocks and ETFs, refreshed every trading day.",
+    "repo": "https://github.com/Dinusanth12/market-events-lab",
+    "live": "https://dinusanth12.github.io/market-events-lab/",
+    "stack": [
+      "Python",
+      "pandas",
+      "SciPy",
+      "Matplotlib",
+      "GitHub Actions"
+    ],
+    "minute": "Do gym stocks rise in January? Does Amazon pop on Black Friday? How hard does an earnings miss hit? Each question gets a proper event study with a placebo null and false discovery control, and the results text is written by code from the numbers, so a daily refresh can never leave a stale claim standing.",
+    "try": [
+      {
+        "text": "Read the live report. Every chart and sentence was regenerated after the last US close.",
+        "code": null
+      },
+      {
+        "text": "Or rerun every study yourself.",
+        "code": "pip install -r requirements.txt\npython -m mel.daily"
+      }
+    ],
+    "flow": [
+      {
+        "name": "Prices",
+        "text": "Daily bars for the stocks, sector ETFs and the S&P 500. A bar from a session that has not closed yet is dropped."
+      },
+      {
+        "name": "Expected move",
+        "text": "A market model is fit on trading days -250 to -30 before each event, so the abnormal return is what the stock did beyond what the market explains."
+      },
+      {
+        "name": "Test",
+        "text": "Cross-sectional t, the Boehmer-Musumeci-Poulsen test, a sign test and a bootstrap interval, then a placebo null built from hundreds of ordinary days."
+      },
+      {
+        "name": "Control",
+        "text": "Scanning 156 ticker by month cells finds about eight significant ones by luck, so only cells that survive a 10% false discovery rate count."
+      },
+      {
+        "name": "Write",
+        "text": "The report module turns the numbers into sentences and rewrites the README and the live page."
+      }
+    ],
+    "ideas": [
+      {
+        "name": "A placebo beats a p-value",
+        "text": "Positive is not enough. A holiday effect has to beat the same statistic measured on random ordinary Fridays."
+      },
+      {
+        "name": "Earnings dates in a calendar costume",
+        "text": "Planet Fitness beats the market every November, but splitting the month shows the two sessions around its Q3 report carry the whole effect. It is an earnings story, not a calendar one."
+      },
+      {
+        "name": "A second benchmark",
+        "text": "Every headline window is rerun against the Fama-French three-factor model, so a result has to survive a richer benchmark too."
+      }
+    ],
+    "files": [
+      [
+        "mel/eventstudy.py",
+        "market model fits, abnormal returns, the BMP test"
+      ],
+      [
+        "mel/randtest.py",
+        "placebo and permutation nulls"
+      ],
+      [
+        "mel/factormodel.py",
+        "Fama-French three-factor rerun"
+      ],
+      [
+        "mel/studies/",
+        "one module per question"
+      ],
+      [
+        "mel/report.py",
+        "writes every results sentence from the data"
+      ],
+      [
+        "mel/daily.py",
+        "the job Actions runs after each close"
+      ]
+    ],
+    "tests": "pytest suite covering the event study maths on synthetic data with a known answer, the false discovery procedure, and the guard that drops unfinished sessions."
+  },
+  {
+    "slug": "options-lab",
+    "title": "Options Lab",
+    "tagline": "An options strategy builder and pricer that runs entirely in the browser.",
+    "repo": "https://github.com/Dinusanth12/options-lab",
+    "live": "https://dinusanth12.github.io/options-lab/",
+    "stack": [
+      "JavaScript",
+      "SVG",
+      "node:test"
+    ],
+    "minute": "Pick one of 12 common strategies or build your own from calls, puts and stock. You get the profit and loss at expiry with a second curve you can slide to any earlier day, the cost to open, max profit and loss, breakevens to the cent, the chance of profit and the net Greeks. The whole setup lives in the page link, so a link reopens the exact strategy.",
+    "try": [
+      {
+        "text": "Open the live page and choose an iron condor. Drag the days slider to watch time decay reshape the curve.",
+        "code": null
+      },
+      {
+        "text": "Run it locally. ES modules need a web server rather than a file path.",
+        "code": "python -m http.server 8000"
+      }
+    ],
+    "flow": [
+      {
+        "name": "Inputs",
+        "text": "Spot, rate, dividend yield and each leg's strike, expiry, volatility and optional price paid, all read from and written to the URL."
+      },
+      {
+        "name": "Price",
+        "text": "Black-Scholes-Merton for European prices and Greeks, a 500-step binomial tree for American prices."
+      },
+      {
+        "name": "Combine",
+        "text": "Leg payoffs summed on a 2,001-point price grid, breakevens found from sign changes and refined by bisection."
+      },
+      {
+        "name": "Draw",
+        "text": "An SVG payoff chart with a hover crosshair and the stats panel."
+      }
+    ],
+    "ideas": [
+      {
+        "name": "A CDF good to 1e-15",
+        "text": "The normal CDF uses Hart's double precision algorithm instead of a quick approximation, so deep out of the money prices stay accurate."
+      },
+      {
+        "name": "Implied vol that always converges",
+        "text": "Newton steps on vega run inside a bisection bracket. A price no volatility can produce says so instead of returning a plausible looking number."
+      },
+      {
+        "name": "A smarter binomial tree",
+        "text": "The American price uses the control variate trick: the tree's error on the European price, where the exact answer is known, is used to correct the American one."
+      }
+    ],
+    "files": [
+      [
+        "src/bs.js",
+        "Black-Scholes-Merton, Greeks, implied volatility"
+      ],
+      [
+        "src/binomial.js",
+        "binomial tree and American pricing"
+      ],
+      [
+        "src/strategy.js",
+        "multi-leg payoff, breakevens, chance of profit, net Greeks"
+      ],
+      [
+        "src/chart.js",
+        "SVG payoff chart"
+      ],
+      [
+        "src/app.js",
+        "page wiring only"
+      ]
+    ],
+    "tests": "23 tests on Node's built-in runner, checked against the worked examples in Hull's Options, Futures and Other Derivatives, every Greek against a finite difference, put-call parity and implied vol round trips."
+  },
+  {
+    "slug": "orderbook-lab",
+    "title": "Order Book Lab",
+    "tagline": "A market-making game that teaches spread, inventory and adverse selection by letting you lose money safely.",
+    "repo": "https://github.com/Dinusanth12/orderbook-lab",
+    "live": "https://dinusanth12.github.io/orderbook-lab/",
+    "stack": [
+      "JavaScript",
+      "Canvas",
+      "node:test"
+    ],
+    "minute": "You are the market maker. A fair value nobody can see drifts and sometimes jumps on news. Informed traders pick off stale quotes, noise traders trade for no reason, and you set the spread, size and how hard your quotes lean against your inventory. Two tiles split your edge by who you traded with, so adverse selection shows up as a number instead of a feeling.",
+    "try": [
+      {
+        "text": "Open the live page, press space to start, then try a one tick spread and watch it lose money while filling constantly.",
+        "code": null
+      },
+      {
+        "text": "Run it locally.",
+        "code": "python -m http.server 8000"
+      }
+    ],
+    "flow": [
+      {
+        "name": "Informed",
+        "text": "Traders who know the fair value move first and take any quote that is now wrong."
+      },
+      {
+        "name": "Background",
+        "text": "Other makers requote around their own noisy guess of the value."
+      },
+      {
+        "name": "You",
+        "text": "Your quotes go up: the mid, plus or minus your half spread, shifted by your inventory skew."
+      },
+      {
+        "name": "Noise",
+        "text": "Traders buy or sell at market for reasons unrelated to price, which is where your spread is earned."
+      }
+    ],
+    "ideas": [
+      {
+        "name": "A real matching engine",
+        "text": "Price-time priority with limit, market and immediate or cancel orders. Prices are integer ticks, so matching never drifts, and takers trade at the resting price."
+      },
+      {
+        "name": "There is a best width",
+        "text": "Too tight feeds the informed traders, too wide never trades. The test suite checks that the defaults produce that lesson on fixed seeds."
+      },
+      {
+        "name": "Replayable runs",
+        "text": "The market is seeded, so any run can be replayed step for step."
+      }
+    ],
+    "files": [
+      [
+        "src/book.js",
+        "order book and matching engine"
+      ],
+      [
+        "src/sim.js",
+        "the agents, the fair value and your account"
+      ],
+      [
+        "src/chart.js",
+        "live canvas charts"
+      ],
+      [
+        "src/app.js",
+        "page wiring only"
+      ]
+    ],
+    "tests": "18 tests: price-time priority, partial fills, sweeps across levels, cancels, P&L always equal to cash plus inventory at the mark, and the four lessons on fixed seeds."
+  },
+  {
+    "slug": "world-cup-2026-predictor",
+    "title": "World Cup 2026 Predictor",
+    "tagline": "A match prediction model for international football, marked against the real 2026 World Cup.",
+    "repo": "https://github.com/Dinusanth12/world-cup-2026-predictor",
+    "live": null,
+    "stack": [
+      "Python",
+      "NumPy",
+      "pandas",
+      "SciPy"
+    ],
+    "minute": "A Dixon-Coles goal model and Elo ratings are blended with form, squad and context signals into win, draw and loss probabilities for any two nations. With the tournament over it was scored on 100 of the 104 matches: log loss 0.757 against 0.851 for a walk-forward Elo baseline, and 67% of results called.",
+    "try": [
+      {
+        "text": "Install it and predict a fixture.",
+        "code": "pip install -e .\npython -c \"from main import predict; print(predict(team_a='USA', team_b='Paraguay'))\""
+      },
+      {
+        "text": "Rebuild the 2026 scorecard.",
+        "code": "python -m backtest.scorecard"
+      }
+    ],
+    "flow": [
+      {
+        "name": "Ingest",
+        "text": "Results history, fixtures and context data, cached locally."
+      },
+      {
+        "name": "Features",
+        "text": "Rolling form, ratings and goal rates for each side."
+      },
+      {
+        "name": "Models",
+        "text": "Dixon-Coles models the goals each side scores, with a correction for low scores, and Elo (plus a Bayesian Elo variant) rates team strength. The predictor blends them."
+      },
+      {
+        "name": "Calibrate",
+        "text": "Probabilities are checked with calibration curves, Brier score and ranked probability score."
+      }
+    ],
+    "ideas": [
+      {
+        "name": "An honest yardstick",
+        "text": "The Elo baseline only ever sees earlier matches, so it is the fair comparison. Some model settings were fitted on tournament games, so its line reads as a best case."
+      },
+      {
+        "name": "Why Dixon-Coles",
+        "text": "Plain Poisson underrates 0-0 and 1-1. Dixon-Coles adds a small dependence term for low scores, which matters in tight tournament games."
+      }
+    ],
+    "files": [
+      [
+        "models/predictor.py",
+        "the blended match model"
+      ],
+      [
+        "calibration/",
+        "the Elo engine, goal rate fits and score calibration"
+      ],
+      [
+        "features/",
+        "Elo, form and context features"
+      ],
+      [
+        "factors/",
+        "team and squad signals"
+      ],
+      [
+        "backtest/scorecard.py",
+        "the 2026 World Cup scorecard"
+      ]
+    ],
+    "tests": "pytest suite on the models, features and backtest, run in CI on every push."
+  },
+  {
+    "slug": "enterprise-options-trading-platform",
+    "title": "Enterprise Options Trading Platform",
+    "tagline": "A full-stack options pricing and risk platform with a FastAPI backend and a Streamlit frontend.",
+    "repo": "https://github.com/Dinusanth12/enterprise-options-trading-platform",
+    "live": null,
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Streamlit",
+      "Plotly",
+      "NumPy"
+    ],
+    "minute": "Price European and American options three ways (Black-Scholes, binomial tree and Monte Carlo with variance reduction), see every Greek, and explore 3D volatility and pricing surfaces. A risk tab runs value at risk and stress tests on a portfolio of positions, using market data for SPY, QQQ, IWM, GLD and TLT.",
+    "try": [
+      {
+        "text": "One command checks dependencies, starts both servers and opens the app.",
+        "code": "python start_app.py"
+      },
+      {
+        "text": "Or start the pieces yourself. The API docs are then at localhost:8000/docs.",
+        "code": "python run_backend.py\npython run_enterprise_frontend.py"
+      }
+    ],
+    "flow": [
+      {
+        "name": "Frontend",
+        "text": "Streamlit tabs for the dashboard, analytics, risk, portfolio and reports."
+      },
+      {
+        "name": "API",
+        "text": "FastAPI endpoints for pricing, Greeks, surfaces and risk."
+      },
+      {
+        "name": "Engines",
+        "text": "Black-Scholes closed form, a binomial tree for early exercise, and Monte Carlo with variance reduction."
+      },
+      {
+        "name": "Risk",
+        "text": "Value at risk and scenario stress tests across the positions."
+      }
+    ],
+    "ideas": [
+      {
+        "name": "Three engines, one answer",
+        "text": "Running the same option through three methods is a built-in check: when the closed form, the tree and the simulation agree, the code is probably right."
+      },
+      {
+        "name": "Separate backend and frontend",
+        "text": "The pricing lives behind an API, so the maths can be tested and reused without the UI."
+      }
+    ],
+    "files": [
+      [
+        "app/core/",
+        "pricing engines and Greeks"
+      ],
+      [
+        "app/api/",
+        "FastAPI routes"
+      ],
+      [
+        "ui/enterprise_app.py",
+        "the Streamlit frontend"
+      ],
+      [
+        "start_app.py",
+        "one command launcher"
+      ],
+      [
+        "tests/",
+        "pytest suite"
+      ]
+    ],
+    "tests": "pytest suite with coverage, run in CI on every push."
+  },
+  {
+    "slug": "quant-backtester",
+    "title": "Quant Backtester",
+    "tagline": "A vectorized backtesting framework for stocks and ETFs, with a desktop GUI and a command line.",
+    "repo": "https://github.com/Dinusanth12/quant-backtester",
+    "live": null,
+    "stack": [
+      "Python",
+      "NumPy",
+      "pandas",
+      "tkinter"
+    ],
+    "minute": "Choose a strategy (Bollinger mean reversion, volatility filtered momentum or a multi-factor blend), pick tickers and a date range, and get the equity curve, the trade log and the usual metrics: CAGR, Sharpe, Sortino, Calmar, max drawdown, win rate and profit factor. Canadian tickers work with the .TO suffix.",
+    "try": [
+      {
+        "text": "Launch the desktop app.",
+        "code": "python run_gui.py"
+      },
+      {
+        "text": "Or run a backtest from a YAML config so it can be repeated exactly.",
+        "code": "pip install -e .\nqb run --config config/my_backtest.yaml"
+      }
+    ],
+    "flow": [
+      {
+        "name": "Data",
+        "text": "Daily bars are loaded, validated and adjusted for corporate actions."
+      },
+      {
+        "name": "Signals",
+        "text": "Strategies are pure functions that turn prices into target positions and never touch the portfolio."
+      },
+      {
+        "name": "Execute",
+        "text": "A vectorized engine applies the positions with fills and slippage."
+      },
+      {
+        "name": "Measure",
+        "text": "Metrics are computed after the run, from the equity curve and the trade list."
+      }
+    ],
+    "ideas": [
+      {
+        "name": "Vectorized, not looped",
+        "text": "Positions and returns are whole NumPy arrays instead of a loop over days, which is how it gets past a million bars a second on a laptop."
+      },
+      {
+        "name": "Walk-forward validation",
+        "text": "Parameters are fitted on one window and tested on the next, so a good result has to survive data it was not tuned on."
+      }
+    ],
+    "files": [
+      [
+        "qb/core/engine_vectorized.py",
+        "the simulation engine"
+      ],
+      [
+        "qb/strategies/",
+        "signal generation"
+      ],
+      [
+        "qb/metrics/",
+        "performance metrics"
+      ],
+      [
+        "qb/research/",
+        "walk-forward and parameter sweeps"
+      ],
+      [
+        "qb/gui/",
+        "the tkinter app"
+      ]
+    ],
+    "tests": "pytest suite on the engine, strategies and metrics, run in CI on every push."
+  },
+  {
+    "slug": "job-radar",
+    "title": "Job Radar",
+    "tagline": "Watches company job boards and community lists and tells you about new matches, with no server.",
+    "repo": "https://github.com/Dinusanth12/job-radar",
+    "live": null,
+    "stack": [
+      "Python",
+      "GitHub Actions",
+      "RSS",
+      "ntfy"
+    ],
+    "minute": "Every six hours a workflow reads the public job boards companies use for their career pages (Greenhouse, Lever and Ashby) plus community internship lists, keeps the postings that match your keywords and locations, and writes a Markdown list and an RSS feed. Each posting is announced once, and closed ones are noted.",
+    "try": [
+      {
+        "text": "Fork the repo, edit radar.toml with your keywords, locations and companies, then run the radar workflow once from the Actions tab.",
+        "code": null
+      },
+      {
+        "text": "Or run it on your computer. Python 3.11, nothing to install.",
+        "code": "python radar.py --dry-run\npython radar.py"
+      }
+    ],
+    "flow": [
+      {
+        "name": "Read",
+        "text": "Each company's public board and the newest version of each community list."
+      },
+      {
+        "name": "Match",
+        "text": "Keywords must appear in the title as whole words, any excluded word drops the posting, and locations must match."
+      },
+      {
+        "name": "Remember",
+        "text": "A seen file records every posting, so alerts only cover new ones."
+      },
+      {
+        "name": "Publish",
+        "text": "JOBS.md with this week's finds on top, an RSS feed, and optional phone alerts through ntfy."
+      }
+    ],
+    "ideas": [
+      {
+        "name": "Forks that keep themselves updated",
+        "text": "Put your search in radar.local.toml and set an upstream variable. A weekly sync workflow pulls the newest code, runs the tests and only keeps the update if they pass. Your config and results are never touched."
+      },
+      {
+        "name": "Polite by design",
+        "text": "Each board is asked once per run, four times a day, which is lighter than one person refreshing a careers page."
+      }
+    ],
+    "files": [
+      [
+        "radar.py",
+        "fetch, match, remember, write"
+      ],
+      [
+        "radar.toml",
+        "your search"
+      ],
+      [
+        "JOBS.md, feed.xml",
+        "the results"
+      ],
+      [
+        "data/seen.json",
+        "what has already been announced"
+      ]
+    ],
+    "tests": "pytest suite on matching rules, list parsing and the seen file, run in CI and before every sync."
+  },
+  {
+    "slug": "spend-lens",
+    "title": "Spend Lens",
+    "tagline": "Turns your bank's CSV downloads into one spending report you can read in a minute.",
+    "repo": "https://github.com/Dinusanth12/spend-lens",
+    "live": null,
+    "stack": [
+      "Python",
+      "HTML",
+      "CSV"
+    ],
+    "minute": "Point it at the transaction CSVs from online banking and it writes a single report: where the money went this month compared with your usual, which charges repeat every month, and where you spend the most. It runs on your computer, and the statements never leave it.",
+    "try": [
+      {
+        "text": "Download your transactions as CSV, then run the report and open report.html.",
+        "code": "python spend.py report statements/*.csv"
+      },
+      {
+        "text": "See which merchants still have no category, then add them to rules.toml.",
+        "code": "python spend.py uncategorized statements/*.csv"
+      }
+    ],
+    "flow": [
+      {
+        "name": "Read",
+        "text": "RBC exports, headerless exports like TD's, and most others with a date, a description and an amount. Overlapping downloads are counted once."
+      },
+      {
+        "name": "Categorize",
+        "text": "Each purchase goes to the first category whose keyword appears in its description, so order matters."
+      },
+      {
+        "name": "Find repeats",
+        "text": "Same merchant, once a month, at a steady price, in at least three months."
+      },
+      {
+        "name": "Report",
+        "text": "One HTML page with this month against your usual, budgets and the repeating charges."
+      }
+    ],
+    "ideas": [
+      {
+        "name": "Subscriptions, not habits",
+        "text": "Requiring one charge a month at a steady price catches phone plans and gym memberships while skipping coffee and transit top-ups."
+      },
+      {
+        "name": "Transfers are not spending",
+        "text": "Moves between your own accounts and credit card payments sit under an ignore list, so they never inflate the totals."
+      }
+    ],
+    "files": [
+      [
+        "spend.py",
+        "reading, categorizing and the report"
+      ],
+      [
+        "rules.toml",
+        "keywords per category, budgets and the ignore list"
+      ],
+      [
+        "examples/",
+        "a made-up statement to try it on"
+      ]
+    ],
+    "tests": "pytest suite on the bank formats, the category rules and repeating charge detection."
+  },
+  {
+    "slug": "invoicer",
+    "title": "Invoicer",
+    "tagline": "Freelance invoices in one command, with a ledger that tells you who still owes you.",
+    "repo": "https://github.com/Dinusanth12/invoicer",
+    "live": null,
+    "stack": [
+      "Python",
+      "HTML",
+      "TOML"
+    ],
+    "minute": "Describe the work on the command line and it writes a numbered, print-ready invoice, plus a PDF if Edge or Chrome is installed. A ledger records every invoice, and one command lists what is unpaid, how overdue it is, and what clients paid you each year.",
+    "try": [
+      {
+        "text": "Copy the two example configs and fill in your details once.",
+        "code": "cp business.example.toml business.toml\ncp clients.example.toml clients.toml"
+      },
+      {
+        "text": "Bill a client: a flat price, or hours times a rate.",
+        "code": "python invoice.py new acme \"Clean up sales export=150\" \"Weekly report script=3x40\""
+      },
+      {
+        "text": "Mark it paid and check who still owes you.",
+        "code": "python invoice.py paid INV-2026-001\npython invoice.py list"
+      }
+    ],
+    "flow": [
+      {
+        "name": "Parse",
+        "text": "Each item is description=price or description=3x40 for three hours at 40."
+      },
+      {
+        "name": "Number",
+        "text": "Invoices are numbered INV-year-001 and restart each January."
+      },
+      {
+        "name": "Render",
+        "text": "An HTML invoice, printed to PDF by a headless browser when one is available."
+      },
+      {
+        "name": "Record",
+        "text": "A row in the ledger CSV, updated when the invoice is paid."
+      }
+    ],
+    "ideas": [
+      {
+        "name": "Your details never reach GitHub",
+        "text": "Both config files and every invoice are in .gitignore, so the public repo holds only the code."
+      },
+      {
+        "name": "Sales tax when you need it",
+        "text": "Leave the tax block out until you register for GST or HST. In Canada most people don't have to until sales pass $30,000 over four quarters."
+      }
+    ],
+    "files": [
+      [
+        "invoice.py",
+        "new, paid and list"
+      ],
+      [
+        "business.example.toml",
+        "your name, email and payment details"
+      ],
+      [
+        "clients.example.toml",
+        "one block per client"
+      ]
+    ],
+    "tests": "pytest suite on item parsing, numbering across years and the ledger."
+  }
+]

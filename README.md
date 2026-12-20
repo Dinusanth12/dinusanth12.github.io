@@ -1,35 +1,54 @@
-# Dinusanth Surendran — Portfolio
+# Dinusanth Surendran: portfolio
 
-A premium, fully self-contained single-file personal portfolio for Dinusanth Surendran, a software developer in Toronto, ON building production automation, deployment pipelines, and quantitative trading systems. Everything (HTML, CSS, JS) lives inline in `index.html`.
+[![ci](https://github.com/Dinusanth12/portfolio-website/actions/workflows/ci.yml/badge.svg)](https://github.com/Dinusanth12/portfolio-website/actions/workflows/ci.yml)
 
-The design is a refined dark "engineer/quant" aesthetic: a deep ink near-black background with soft off-white text and a cool emerald/mint accent used sparingly for highlights, links, and a soft hero glow. Typography is fluid `clamp()` throughout (Fraunces display serif for headings + Inter for body), fully responsive from 375px to ultrawide. Motion is tasteful and accessibility-aware — a soft emerald hero glow over a masked grid, scroll-reveal fade/slide-ups (staggered via IntersectionObserver), a custom lerping cursor, magnetic buttons, pointer-tracking card glow, a sticky condensing header, and a faint grain overlay — all of which degrade gracefully and respect `prefers-reduced-motion` and touch devices. The only external resources are Google Fonts; everything else (icons, grain) is inline, so it works offline (minus fonts) and needs no build step.
+My personal site: who I am, where I've worked, what I've built, and the freelance work I take on. It is plain HTML, CSS and a little JavaScript, with no framework and no build step for the main page.
 
-Sections: Hero · About · Experience (timeline) · Projects · Skills · Education · Contact/Footer.
+**Live:** https://dinusanth12.github.io/
 
-## Deploy
+## What's here
 
-Drop this folder into Vercel or Netlify (drag-and-drop deploy) — no build step required. You can also just open `index.html` directly in a browser.
+```
+index.html                  the whole main page, styles and scripts inline
+projects/                   a short "how it works" walkthrough for each project (generated)
+tools/clean/                a free spreadsheet cleanup tool that runs in the browser
+scripts/tutorials.json      the walkthrough content, one entry per project
+scripts/build_tutorials.py  writes projects/ and sitemap.xml from that file
+scripts/build_projects.py   rebuilds the "Open-source tools" grid from my public GitHub repos
+scripts/check_site.py       fails if any local link, asset or #anchor is broken
+```
 
-## Résumé
+## How it updates itself
 
-The "Download résumé" / footer "Résumé" buttons link to `./resume.pdf`. Add your real résumé as `resume.pdf` in this folder to enable the download. If the file isn't present, a small script HEAD-checks it on load and hides the download links instead of leaving a dead link.
+- **Every push to main** runs CI: a lint pass on the scripts, the link checker, and a check that the walkthrough pages match their data. When CI passes, the pages workflow deploys that exact commit to GitHub Pages.
+- **Every night** a workflow reads my public repos. A repo with a description and no card yet gets one in the "Open-source tools" grid, with a "How it works" link if it has a walkthrough. A change is committed and deployed the same way.
+- **A new walkthrough** is an entry in `scripts/tutorials.json`, then `python scripts/build_tutorials.py`. An entry marked `"public": false` stays hidden until its repo is live.
 
-## Run locally
+## Why GitHub Pages
 
-No build step, no dependencies. Either:
+The site used to live on Vercel. Some company networks block `*.vercel.app`, so a recruiter on a work laptop could not open it. GitHub Pages is reachable almost everywhere, and the site now sits next to the code it describes.
 
-- Open `index.html` directly in a browser, or
-- Serve the folder so the résumé fetch check behaves like production: `npx serve .` (or `python -m http.server`) from this directory, then visit the printed localhost URL.
+## Run it locally
 
-## Status / version history
+```
+python -m http.server 8000
+```
 
-Last updated: **2026-07-10**. Live at [dinusanth-portfolio.vercel.app](https://dinusanth-portfolio.vercel.app/), deployed from this repo via Vercel (static, no framework/build — see `vercel.json`).
+then open http://localhost:8000. The checks CI runs:
+
+```
+python scripts/check_site.py
+python scripts/build_tutorials.py --check
+```
+
+## History
 
 | Date | Change |
 | --- | --- |
-| 2026-07-10 | Motion pass 2: word-masked section-title reveals, eyebrow "decode" settle, floating parallax orbs, staggered chip/pill/tag pop-ins, scroll-velocity marquee skew — all reduced-motion-safe. Merged to `main` so the 07-07 animation pass (which had only lived on a side branch) finally reaches production |
-| 2026-07-07 | "Awwwards-level" pass: hero line-reveal + parallax, avatar orbit ring, scroll-drawn timeline with count-up metrics, skills marquee, 3D tilt/sheen project cards with a full-width featured NexLane card, mobile nav overlay, scroll-spy nav, copy-email toast, perf cleanup (single scroll listener/rAF) — still one static file |
-| 2026-06-25 | Avatar added to hero, placed side-by-side with name (responsive) |
-| 2026-06-24 | v2 rewrite: ink + emerald visual direction, updated résumé (RBC Capital Markets), NexLane added as a featured project, `vercel.json` added to force static deploy (fixes a Next.js auto-detection error on Vercel) |
-
-Everything ships as a single `index.html` — there is no package manager, dependency, or build tooling to keep current. "Version" here just means "state of that one file," tracked through normal commits.
+| 2026-12-20 | Moved to GitHub Pages. Added a walkthrough page for every project and a "How it works" link on each card |
+| 2026-12-19 | Free spreadsheet cleanup tool at tools/clean, freelance section, nightly open-source grid |
+| 2026-12-04 | Rewrote the site around one story, systems that run themselves; added Market Events Lab |
+| 2026-11-06 | Experience and résumé brought up to date |
+| 2026-07-10 | Second motion pass: word-by-word title reveals, parallax orbs, staggered tag pop-ins, all off under reduced motion |
+| 2026-07-07 | Animated hero, scroll-drawn timeline with count-up metrics, tilting project cards, mobile menu |
+| 2026-06-24 | Version 2: ink and emerald design, updated résumé |

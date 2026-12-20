@@ -104,6 +104,9 @@ def card(r: dict) -> str:
         links.append('<a href="' + e(home) + '" target="_blank" rel="noopener noreferrer" class="card-link" '
                      'data-link data-cursor-text="Open" aria-label="Open ' + e(name) + '" '
                      'style="margin-right:20px">Live ' + ARROW_SVG + "</a>")
+    if (ROOT / "projects" / name / "index.html").exists():
+        links.append('<a href="projects/' + e(name) + '/" class="card-link" data-link data-cursor-text="Read" '
+                     'aria-label="How ' + e(name) + ' works" style="margin-right:20px">How it works</a>')
     links.append('<a href="' + e(str(r["html_url"])) + '" target="_blank" rel="noopener noreferrer" '
                  'class="card-link" data-link data-cursor-text="Open" aria-label="' + e(name)
                  + ' on GitHub">' + GITHUB_SVG + " GitHub</a>")

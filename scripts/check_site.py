@@ -1,5 +1,5 @@
 """Pre-deploy check for the static site: every local file a page points at exists, and every
-in-page #anchor has a matching id. Run by CI on each push and Dependabot PR; Vercel deploys main.
+in-page #anchor has a matching id. Run by CI on each push and Dependabot PR; GitHub Pages deploys main once CI passes.
 
     python scripts/check_site.py        # exit 1 and list each broken reference
 """

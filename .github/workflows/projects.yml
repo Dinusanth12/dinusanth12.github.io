@@ -1,5 +1,6 @@
 # Rebuilds the "Open-source tools" grid in index.html from the public GitHub repos every night.
-# A changed index.html is committed to main, and Vercel redeploys the site from that commit.
+# A changed index.html is committed to main. A push made with GITHUB_TOKEN starts no other
+# workflow, so this one asks the pages workflow to deploy the new commit itself.
 name: Refresh projects from GitHub
 
 on:
@@ -9,24 +10,32 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Rebuild the grid
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/build_projects.py
-      - name: Commit if changed
+      - name: Check every link still resolves
+        run: python scripts/check_site.py
+      - name: Commit and deploy if changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if git diff --quiet index.html; then echo "no change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
           git commit -m "Refresh open-source projects from GitHub"
+          git pull --rebase
           git push
+          gh workflow run pages.yml --ref main

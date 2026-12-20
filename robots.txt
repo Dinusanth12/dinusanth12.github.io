@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dinusanth-portfolio.vercel.app/sitemap.xml
+Sitemap: https://dinusanth12.github.io/sitemap.xml
