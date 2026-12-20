@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "index.html"
 START = "<!-- github-projects:start -->"
 END = "<!-- github-projects:end -->"
-SKIP = {"dinusanth12", "portfolio-website", "code-sync", "inbox-to-insights", "spotify"}
+SKIP = {"dinusanth12", "dinusanth12.github.io", "portfolio-website", "code-sync", "inbox-to-insights", "spotify"}
 LANG_TAGS = {"Jupyter Notebook": "Python", "C++": "C++"}
 
 GITHUB_SVG = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 '

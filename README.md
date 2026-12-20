@@ -1,6 +1,6 @@
 # Dinusanth Surendran: portfolio
 
-[![ci](https://github.com/Dinusanth12/portfolio-website/actions/workflows/ci.yml/badge.svg)](https://github.com/Dinusanth12/portfolio-website/actions/workflows/ci.yml)
+[![ci](https://github.com/Dinusanth12/dinusanth12.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/Dinusanth12/dinusanth12.github.io/actions/workflows/ci.yml)
 
 My personal site: who I am, where I've worked, what I've built, and the freelance work I take on. It is plain HTML, CSS and a little JavaScript, with no framework and no build step for the main page.
 
