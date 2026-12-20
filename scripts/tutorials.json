@@ -526,7 +526,7 @@
   {
     "slug": "enterprise-options-trading-platform",
     "title": "Enterprise Options Trading Platform",
-    "tagline": "A full-stack options pricing and risk platform with a FastAPI backend and a Streamlit frontend.",
+    "tagline": "An options pricing engine with a FastAPI backend and a Streamlit dashboard.",
     "repo": "https://github.com/Dinusanth12/enterprise-options-trading-platform",
     "live": null,
     "stack": [
@@ -536,7 +536,7 @@
       "Plotly",
       "NumPy"
     ],
-    "minute": "Price European and American options three ways (Black-Scholes, binomial tree and Monte Carlo with variance reduction), see every Greek, and explore 3D volatility and pricing surfaces. A risk tab runs value at risk and stress tests on a portfolio of positions, using market data for SPY, QQQ, IWM, GLD and TLT.",
+    "minute": "Price European and American options three ways (Black-Scholes, a binomial tree and Monte Carlo with antithetic variates), see every Greek, and explore 3D price and Greek surfaces across strikes and expiries. The pricing engine and its API are the real work and are tested; the risk, portfolio and trading tabs are interface mockups with sample data, and the README says so.",
     "try": [
       {
         "text": "One command checks dependencies, starts both servers and opens the app.",
@@ -550,19 +550,19 @@
     "flow": [
       {
         "name": "Frontend",
-        "text": "Streamlit tabs for the dashboard, analytics, risk, portfolio and reports."
+        "text": "A Streamlit dashboard whose analytics tab calls the API for prices, Greeks and surfaces."
       },
       {
         "name": "API",
-        "text": "FastAPI endpoints for pricing, Greeks, surfaces and risk."
+        "text": "FastAPI endpoints for prices, Greeks, a three-model comparison and surfaces, with interactive docs."
       },
       {
         "name": "Engines",
-        "text": "Black-Scholes closed form, a binomial tree for early exercise, and Monte Carlo with variance reduction."
+        "text": "Black-Scholes closed form, a binomial tree for early exercise, and Monte Carlo with antithetic variates."
       },
       {
-        "name": "Risk",
-        "text": "Value at risk and scenario stress tests across the positions."
+        "name": "Quotes",
+        "text": "Recent prices for SPY, QQQ, IWM, GLD and TLT from Yahoo Finance through yfinance, with simulated numbers if the download fails."
       }
     ],
     "ideas": [
@@ -597,12 +597,12 @@
         "pytest suite"
       ]
     ],
-    "tests": "pytest suite with coverage, run in CI on every push."
+    "tests": "91 pytest cases on the pricing models: put-call parity, the tree converging to Black-Scholes, the early-exercise premium on American puts and the Monte Carlo error band. CI runs them on every push."
   },
   {
     "slug": "quant-backtester",
     "title": "Quant Backtester",
-    "tagline": "A vectorized backtesting framework for stocks and ETFs, with a desktop GUI and a command line.",
+    "tagline": "A backtesting framework for stocks and ETFs, with a desktop app and a command line.",
     "repo": "https://github.com/Dinusanth12/quant-backtester",
     "live": null,
     "stack": [
@@ -633,7 +633,7 @@
       },
       {
         "name": "Execute",
-        "text": "A vectorized engine applies the positions with fills and slippage."
+        "text": "A day-by-day engine turns each signal into an order that fills at the next close, with slippage and commission."
       },
       {
         "name": "Measure",
@@ -642,8 +642,8 @@
     ],
     "ideas": [
       {
-        "name": "Vectorized, not looped",
-        "text": "Positions and returns are whole NumPy arrays instead of a loop over days, which is how it gets past a million bars a second on a laptop."
+        "name": "No trading on prices you could not have seen",
+        "text": "A signal computed from one day's close becomes an order that fills at the next day's close. Simple, a little slow (about 2,300 daily bars a second), and it rules out the most common backtest bug."
       },
       {
         "name": "Walk-forward validation",
@@ -672,7 +672,7 @@
         "the tkinter app"
       ]
     ],
-    "tests": "pytest suite on the engine, strategies and metrics, run in CI on every push."
+    "tests": "16 pytest tests on the metrics, execution costs and the engine end to end, with an 80% coverage floor in CI."
   },
   {
     "slug": "job-radar",

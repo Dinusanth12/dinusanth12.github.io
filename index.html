@@ -1265,13 +1265,13 @@
             <span class="card-date">Jul 2025 to Present</span>
           </div>
           <p class="card-desc">
-            Refactored an ETF/equity backtesting engine into a modular, production-grade research framework with plug-and-play strategy classes, config-driven runs, and structured experiment tracking. Full risk-analytics suite (Sharpe, Sortino, Calmar, max drawdown, profit factor, win rate), with realistic slippage/commission modeling and vectorized NumPy for high-performance backtests.
+            Refactored an ETF and equity backtesting engine into a modular research framework: plug-in strategy classes, config-driven runs, a tkinter desktop app and a command line. It steps day by day, fills each order at the next close with slippage and commission, and reports Sharpe, Sortino, Calmar, max drawdown, profit factor and win rate. Walk-forward validation and parameter sweeps test whether a result survives data it was not tuned on.
           </p>
           <div class="pills">
-            <span class="pill">CAGR 5.56%</span>
-            <span class="pill">153 trades</span>
-            <span class="pill">NAV $130,955</span>
-            <span class="pill">5-yr multi-factor ETF</span>
+            <span class="pill">No look-ahead fills</span>
+            <span class="pill">Walk-forward validation</span>
+            <span class="pill">Desktop app + CLI</span>
+            <span class="pill">16 tests</span>
           </div>
           <div class="tags">
             <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">pandas</span><span class="tag">Plotly</span>
@@ -1382,7 +1382,7 @@
             <span class="card-date">2025</span>
           </div>
           <p class="card-desc">
-            Full-stack derivatives pricing platform using Black-Scholes, Binomial Tree, and Monte Carlo (with variance reduction) for European and American options. Integrates real-time market data to compute and visualize the Greeks (Delta, Gamma, Vega, Theta, Rho) and interactive 3D pricing surfaces, with a FastAPI backend and a Streamlit frontend.
+            Full-stack derivatives pricing platform using Black-Scholes, Binomial Tree, and Monte Carlo (with variance reduction) for European and American options. Computes and plots the Greeks (Delta, Gamma, Vega, Theta, Rho) and 3D price and Greek surfaces, served by a FastAPI backend to a Streamlit frontend, with 91 tests on the pricing models.
           </p>
           <div class="pills">
             <span class="pill">Black-Scholes</span>
