@@ -99,7 +99,6 @@
     "tagline": "A Liverpool and Barcelona fan's scouting room, drawn from StatsBomb's free event data.",
     "repo": "https://github.com/Dinusanth12/big-nights",
     "live": "https://dinusanth12.github.io/big-nights/",
-    "public": false,
     "stack": [
       "JavaScript",
       "Node 22",
