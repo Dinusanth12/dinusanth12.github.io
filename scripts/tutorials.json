@@ -13,7 +13,7 @@
       "Alpaca API",
       "SEC EDGAR"
     ],
-    "minute": "Five less obvious stocks (Virtu, Symbotic, Rocket Lab, Astera Labs, Duolingo) are watched next to 24 ETFs: the big indexes, all 11 sectors, bonds, gold and the dollar. After each US close a workflow pulls prices, works out trend, momentum and volatility, sorts everything by return per unit of risk and rewrites a report. When something actually changes, like a stock crossing its 200-day average, it opens an issue that pings my phone.",
+    "minute": "Berkshire Hathaway and the nine biggest stocks in its latest 13F (Apple, American Express, Alphabet, Coca-Cola, Bank of America, Chevron, Occidental, Moody's, Chubb) are watched next to 23 ETFs: the big indexes, all 11 sectors, bonds, gold and the dollar. Each stock is held up to the rules Berkshire prints in every annual report, using its own SEC filings. After each US close a workflow pulls prices, works out trend, momentum and volatility, sorts everything by return per unit of risk and rewrites a report. When something actually changes, like a stock crossing its 200-day average or Berkshire filing a new 13F, it opens an issue that pings my phone.",
     "try": [
       {
         "text": "Ask it about any tickers by commenting on the pinned issue. It replies with the same analysis in about a minute.",
@@ -31,11 +31,11 @@
       },
       {
         "name": "Fetch",
-        "text": "Prices for all 29 symbols come from Alpaca in one request. VIX comes from Cboe, yields from the US Treasury, filings and earnings dates from SEC EDGAR. A failed source is reported, not fatal."
+        "text": "Prices for all 33 symbols come from Alpaca in one request. VIX comes from Cboe, yields from the US Treasury, filings, earnings dates and each company's annual financials from SEC EDGAR. A failed source is reported, not fatal."
       },
       {
         "name": "Measure",
-        "text": "Trend, momentum, relative strength, volatility, the market backdrop and sector rotation, compared with the last run's saved state."
+        "text": "Trend, momentum, relative strength, volatility, the market backdrop and sector rotation, compared with the last run's saved state, plus the Buffett checks on each stock's latest annual report."
       },
       {
         "name": "Rank",
@@ -43,10 +43,14 @@
       },
       {
         "name": "Alert",
-        "text": "Only changes fire: a 200-day cross, a new 52-week high or low, a move past 2.5 times normal, a new filing, earnings entering the 7-day window."
+        "text": "Only changes fire: a 200-day cross, a new 52-week high or low, a move past 2.5 times normal, a new filing, earnings entering the 7-day window, a new Berkshire 13F."
       }
     ],
     "ideas": [
+      {
+        "name": "Berkshire's rules, checked one by one",
+        "text": "Pre-tax income of at least $75 million, a profit every year, good returns on equity with little debt, and owner earnings (Buffett's 1986 definition) against the 10-year Treasury. Each check shows its raw number and passes or fails alone; nothing is added into a single verdict. Only the $75 million line is Berkshire's own number, and the report says which lines are mine."
+      },
       {
         "name": "Out of sample or it didn't happen",
         "text": "The best-in-hindsight portfolio always looks great. Each mix is refitted on older data and scored on the last six months, which shows how much of that shine was hindsight."
@@ -64,6 +68,14 @@
       [
         "src/run.js",
         "the daily run: fetch, analyze, write the report, open alerts"
+      ],
+      [
+        "src/buffett.js",
+        "the Buffett checks, from SEC XBRL company facts"
+      ],
+      [
+        "src/sources/thirteenf.js",
+        "Berkshire's 13F: spotting a new filing and reading its holdings"
       ],
       [
         "src/riskreturn.js",
@@ -90,7 +102,7 @@
         "watch, compare, trade, backtest and CI"
       ]
     ],
-    "tests": "Node's built-in test runner, 84 tests on fixture data with no network: indicators against hand-worked values, the backtester's cash and cost accounting, the lab's verdict rules and the significance maths.",
+    "tests": "Node's built-in test runner, 96 tests on fixture data with no network: indicators against hand-worked values, the Buffett checks on synthetic filings, the 13F parser, the backtester's cash and cost accounting, the lab's verdict rules and the significance maths.",
     "note": "Research and paper trading only. Nothing here is investment advice."
   },
   {
