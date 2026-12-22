@@ -12,6 +12,10 @@ permissions:
   contents: write
   actions: write
 
+concurrency:
+  group: projects
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
