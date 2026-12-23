@@ -15,6 +15,9 @@
     {"name": "Look at a working draft", "text": "You get a link to a real, clickable draft of your site. Ask for changes until it feels right."},
     {"name": "Go live", "text": "Once you're happy, I connect your domain and hosting. You get a fixed price before any of that starts."}
   ],
+  "live_work": [
+    {"slug": "new-ocean-supermarket", "name": "New Ocean Supermarket", "kind": "Grocery, seafood & butcher, Scarborough", "live": "https://newoceansupermarket.vercel.app"}
+  ],
   "samples": [
     {"slug": "harbourline-plumbing", "name": "Harbourline Plumbing", "kind": "Plumber, Hamilton"},
     {"slug": "juniper-barber-co", "name": "Juniper Barber Co.", "kind": "Barbershop, Toronto"},
