@@ -262,6 +262,18 @@ def nexlane_page(n: dict) -> str:
         f'alt="Home page of the {E(x["name"])} sample site" loading="lazy" width="960" height="600">'
         f'<div><b>{E(x["name"])}</b><span>{E(x["kind"])}, made-up business</span></div></a>'
         for x in n["samples"])
+    live_cards = "".join(
+        f'<a class="sample" href="{E(x["live"])}" target="_blank" rel="noopener noreferrer">'
+        f'<img src="img/{E(x["slug"])}.jpg" alt="Home page of the {E(x["name"])} site" '
+        f'loading="lazy" width="960" height="600">'
+        f'<div><b>{E(x["name"])}</b><span>{E(x["kind"])} &middot; live</span></div></a>'
+        for x in n.get("live_work", []))
+    live_section = (f"""  <section id="live-work">
+    <h2>Live work</h2>
+    <p class="lead">Real clients, built and running by NexLane. Click through to a site that's live today.</p>
+    <div class="samples" style="margin-top:1.2rem">{live_cards}</div>
+  </section>
+""" if live_cards else "")
     included = "".join(f'<div class="idea"><b>{E(i["name"])}</b><span>{E(i["text"])}</span></div>'
                        for i in n["included"])
     steps = "".join(f'<li><b>{E(i["name"])}</b><span>{E(i["text"])}</span></li>' for i in n["steps"])
@@ -278,7 +290,7 @@ def nexlane_page(n: dict) -> str:
       <a class="btn" href="#samples">See sample sites</a>
     </div>
   </div>
-  <section id="samples">
+{live_section}  <section id="samples">
     <h2>Sample sites</h2>
     <p class="lead">Three sites made by NexLane's generator for made-up businesses, exactly as it builds them. Phone numbers and addresses are fake. Click through; every page works.</p>
     <div class="samples" style="margin-top:1.2rem">{samples}</div>
