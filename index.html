@@ -6,7 +6,7 @@
 <title>Dinusanth Surendran | Software Developer, Toronto</title>
 <meta name="description" content="Dinusanth Surendran, software developer in Toronto. I build systems that run themselves: production automation, data pipelines and quantitative research. Open to freelance projects." />
 <meta name="author" content="Dinusanth Surendran" />
-<meta name="theme-color" content="#0C0E12" />
+<meta name="theme-color" content="#070b14" />
 
 <!-- Open Graph / Twitter: the site is served by GitHub Pages at this address -->
 <link rel="canonical" href="https://dinusanth12.github.io/" />
@@ -24,8 +24,8 @@
 <meta name="twitter:description" content="Production automation, data pipelines and quantitative research. Open to freelance projects." />
 <meta name="twitter:image" content="https://dinusanth12.github.io/og.png" />
 
-<!-- Favicon: emerald rounded square matching .brand .mark -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%2334D39A'/%3E%3C/svg%3E" />
+<!-- Favicon: teal rounded square matching .brand .mark -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%232de3b0'/%3E%3C/svg%3E" />
 
 <script type="application/ld+json">
 {
@@ -50,7 +50,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 
 <style>
   /* ===========================================================
@@ -59,28 +59,38 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    /* Palette — emerald on deep ink */
-    --bg:        #0C0E12;
-    --bg-2:      #101216;
-    --surface:   #14171C;
-    --surface-2: #181C22;
-    --ink:       #ECEFF3;
-    --muted:     #9aa3ad;
-    --faint:     #6b7079;
-    --line:      rgba(236, 239, 243, 0.09);
-    --line-2:    rgba(236, 239, 243, 0.14);
+    /* Palette: Jarvis / arc-reactor. Shared with big-nights, options-lab, orderbook-lab
+       and market-events-lab so the whole portfolio reads as one brand. */
+    --bg:        #070b14;
+    --bg-2:      #0a1120;
+    --surface:   #141d2e;
+    --surface-2: #1b2740;
+    --card:      #141d2e;
+    --card-2:    #1b2740;
+    --ink:       #eef3fb;
+    --muted:     #8ea0bd;
+    --faint:     #6b7d9c;
+    --line:      #2a3a5a;
+    --line-2:    #3a4d74;
 
-    --accent:      #34D39A;
-    --accent-deep: #1FB985;
-    --accent-soft: rgba(52, 211, 154, 0.14);
-    --accent-glow: rgba(52, 211, 154, 0.20);
+    /* Teal lead, blue + violet support */
+    --accent:      #2de3b0;
+    --accent-deep: #1fc598;
+    --accent-ink:  #052018;
+    --accent2:     #6a8bff;
+    --accent3:     #c77dff;
+    --accent-soft: rgba(45, 227, 176, 0.12);
+    --accent-glow: rgba(45, 227, 176, 0.24);
+    --blue-glow:   rgba(106, 139, 255, 0.22);
+    --violet-glow: rgba(199, 125, 255, 0.18);
 
     --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
     --sans:  'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    --mono:  'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
     --maxw: 1200px;
     --pad: clamp(1.25rem, 5vw, 4rem);
-    --radius: 16px;
+    --radius: 14px;
     --radius-sm: 11px;
 
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -94,19 +104,46 @@
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
     *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
   }
 
   body {
-    background: var(--bg);
     color: var(--ink);
     font-family: var(--sans);
     font-weight: 450;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
     position: relative;
+    /* Solid base paints the whole scroll height; the arc-reactor washes ride a fixed layer below. */
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(900px 520px at 15% 2%, var(--blue-glow), transparent 60%),
+      radial-gradient(900px 600px at 85% 8%, var(--violet-glow), transparent 55%),
+      linear-gradient(180deg, var(--bg-2), transparent 36%);
+    background-repeat: no-repeat;
+  }
+
+  /* Fixed drifting aurora wash + lower teal pool over the whole page */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -40%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(40% 40% at 30% 28%, rgba(45, 227, 176, 0.10), transparent 70%),
+      radial-gradient(45% 45% at 72% 60%, rgba(106, 139, 255, 0.12), transparent 70%),
+      radial-gradient(38% 38% at 50% 88%, rgba(199, 125, 255, 0.12), transparent 70%);
+    animation: aurora-drift 26s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes aurora-drift {
+    0%   { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1.05); }
+    100% { transform: translate3d(4%, 3%, 0) rotate(8deg) scale(1.15); }
   }
 
   /* Faint grain overlay */
@@ -144,7 +181,7 @@
      =========================================================== */
   .skip-link {
     position: fixed; top: 0.85rem; left: 0.85rem; z-index: 10001;
-    background: var(--accent); color: #06231a;
+    background: var(--accent); color: var(--accent-ink);
     font-weight: 600; font-size: 0.9rem;
     padding: 0.6rem 1.1rem; border-radius: 100px;
     transform: translateY(-250%);
@@ -218,7 +255,7 @@
   .cursor-dot { width: 6px; height: 6px; background: var(--accent); }
   .cursor-ring {
     width: 34px; height: 34px;
-    border: 1.5px solid rgba(52, 211, 154, 0.5);
+    border: 1.5px solid rgba(45, 227, 176, 0.5);
     display: flex; align-items: center; justify-content: center;
     transition: width 0.25s var(--ease), height 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease), opacity 0.3s;
   }
@@ -361,10 +398,13 @@
   }
   .btn svg { width: 1.05em; height: 1.05em; }
   .btn-primary {
-    background: var(--accent); color: #06231a;
-    box-shadow: 0 6px 30px -8px var(--accent-glow);
+    color: var(--accent-ink);
+    background: linear-gradient(120deg, #45f2bf, var(--accent) 45%, var(--accent2));
+    background-size: 180% 100%;
+    box-shadow: 0 8px 26px -8px var(--accent-glow);
+    transition: transform 0.2s var(--ease), background-position 0.4s, box-shadow 0.25s;
   }
-  .btn-primary:hover { background: var(--accent-deep); box-shadow: 0 10px 40px -8px var(--accent-glow); }
+  .btn-primary:hover { background-position: 100% 0; box-shadow: 0 12px 40px -8px var(--blue-glow); transform: translateY(-2px); }
   .btn-ghost {
     background: transparent; color: var(--ink); border-color: var(--line-2);
   }
@@ -380,13 +420,21 @@
     position: relative; overflow: hidden;
   }
   .hero-glow {
-    position: absolute; top: -10%; left: 50%; transform: translateX(-50%);
-    width: min(1100px, 120vw); height: min(820px, 90vh);
-    background: radial-gradient(ellipse at center, var(--accent-glow), transparent 62%);
-    filter: blur(40px);
+    position: absolute; top: -12%; left: 50%; transform: translateX(-50%);
+    width: min(1100px, 120vw); height: min(840px, 92vh);
+    background:
+      radial-gradient(ellipse 55% 60% at 50% 42%, var(--accent-glow), transparent 62%),
+      radial-gradient(ellipse 45% 55% at 28% 30%, var(--blue-glow), transparent 62%),
+      radial-gradient(ellipse 45% 55% at 74% 34%, var(--violet-glow), transparent 62%);
+    filter: blur(44px);
     pointer-events: none; z-index: 0;
-    opacity: 0.85;
-    will-change: transform;
+    opacity: 0.9;
+    animation: reactor-pulse 7s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+  @keyframes reactor-pulse {
+    0%, 100% { opacity: 0.78; transform: translateX(-50%) scale(1); }
+    50%      { opacity: 1;    transform: translateX(-50%) scale(1.04); }
   }
   .hero-grid {
     position: absolute; inset: 0; z-index: 0; pointer-events: none;
@@ -448,11 +496,19 @@
   .hero-eyebrow { margin-bottom: clamp(1.5rem, 3vw, 2.2rem); }
   .hero-name {
     font-family: var(--serif);
-    font-weight: 500;
+    font-weight: 600;
     font-size: clamp(3rem, 12vw, 8.5rem);
     line-height: 0.95;
     letter-spacing: -0.035em;
   }
+  /* Animated gradient sheen sweeping teal to blue to violet across the name */
+  .hero-name .ln-inner {
+    background: linear-gradient(100deg, var(--accent), var(--accent2) 42%, var(--accent3) 66%, var(--accent));
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: name-sheen 9s linear infinite;
+  }
+  @keyframes name-sheen { to { background-position: 300% 0; } }
   .hero-name .ln {
     display: block;
     overflow: hidden;
@@ -462,8 +518,8 @@
   .hero-name .ln-inner { display: block; will-change: transform; }
   /* Masked line reveal — armed only when JS runs, fired on document.fonts.ready */
   .js .hero-name .ln-inner { transform: translateY(112%) rotate(2deg); }
-  body.ready .hero-name .ln-inner { animation: line-reveal 0.9s var(--ease) forwards; }
-  body.ready .hero-name .ln:nth-child(2) .ln-inner { animation-delay: 0.12s; }
+  body.ready .hero-name .ln-inner { animation: line-reveal 0.9s var(--ease) forwards, name-sheen 9s linear infinite; }
+  body.ready .hero-name .ln:nth-child(2) .ln-inner { animation-delay: 0.12s, 0s; }
   @keyframes line-reveal { to { transform: translateY(0) rotate(0deg); } }
   .hero-sub {
     font-size: clamp(1.15rem, 2.6vw, 1.7rem);
@@ -505,7 +561,7 @@
   .hire-steps li::before {
     content: counter(step); position: absolute; left: 0; top: 0.1rem;
     width: 1.85rem; height: 1.85rem; border-radius: 50%;
-    border: 1px solid rgba(52,211,154,0.35); background: var(--accent-soft);
+    border: 1px solid rgba(45, 227, 176, 0.35); background: var(--accent-soft);
     color: var(--accent); font-size: 0.85rem; font-weight: 600;
     display: grid; place-items: center;
   }
@@ -521,9 +577,9 @@
   .nl-also a { color: var(--muted); }
   .nl-also a:hover { color: var(--accent); }
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(52,211,154,0.5); }
-    70% { box-shadow: 0 0 0 9px rgba(52,211,154,0); }
-    100% { box-shadow: 0 0 0 0 rgba(52,211,154,0); }
+    0% { box-shadow: 0 0 0 0 rgba(45, 227, 176, 0.5); }
+    70% { box-shadow: 0 0 0 9px rgba(45, 227, 176, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(45, 227, 176, 0); }
   }
   .hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: clamp(2rem, 4vw, 2.8rem); }
   .scroll-hint {
@@ -653,13 +709,16 @@
   }
   .card {
     position: relative;
-    background: var(--surface);
+    background: linear-gradient(180deg, var(--card-2), var(--card));
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: clamp(1.5rem, 3vw, 2.2rem);
     display: flex; flex-direction: column;
-    transition: transform 0.4s var(--ease), border-color 0.4s, background 0.4s;
+    box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.7);
+    transition: transform 0.4s var(--ease), border-color 0.4s, background 0.4s, box-shadow 0.4s;
     overflow: hidden;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
   }
   .card::before {
     content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
@@ -674,7 +733,10 @@
     background-position: 100% 0;
     opacity: 0;
   }
-  .card:hover { border-color: var(--line-2); background: var(--surface-2); }
+  .card:hover {
+    border-color: rgba(45, 227, 176, 0.4);
+    box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.8), 0 0 28px -6px var(--accent-glow);
+  }
   .card:hover::before { opacity: 1; }
   .card:hover::after { animation: sheen 0.9s ease forwards; }
   @keyframes sheen {
@@ -688,16 +750,19 @@
   .card-desc { color: var(--muted); font-size: clamp(0.95rem, 1.5vw, 1.02rem); margin-top: 1rem; flex: 1; }
   .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
   .pill {
-    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em;
+    font-family: var(--mono);
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.01em;
     color: var(--accent); background: var(--accent-soft);
-    border: 1px solid rgba(52,211,154,0.2);
+    border: 1px solid rgba(45, 227, 176, 0.26);
     padding: 0.28rem 0.65rem; border-radius: 100px;
   }
   .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
   .tag {
-    font-size: 0.78rem; color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.72rem; font-weight: 500; color: var(--muted);
     border: 1px solid var(--line); border-radius: 6px;
-    padding: 0.25rem 0.6rem;
+    padding: 0.22rem 0.6rem;
+    background: rgba(27, 39, 64, 0.5);
   }
   .card-foot { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
   .card-link {
@@ -1518,7 +1583,7 @@
         <a class="card nl-sample reveal" href="https://newoceansupermarket.vercel.app" target="_blank" rel="noopener noreferrer" data-link data-cursor-text="Open">
           <img src="./nexlane/img/new-ocean-supermarket.jpg" alt="Home page of the New Ocean Supermarket site" loading="lazy" width="960" height="600" />
           <h3 class="card-title">New Ocean Supermarket</h3>
-          <p class="card-desc">Grocery, seafood &amp; butcher, Scarborough. A real client &mdash; live site, built and running by NexLane.</p>
+          <p class="card-desc">Grocery, seafood &amp; butcher, Scarborough. A real client: live site, built and running by NexLane.</p>
         </a>
         <a class="card nl-sample reveal" href="./nexlane/sites/harbourline-plumbing/" data-link data-cursor-text="Open">
           <img src="./nexlane/img/harbourline-plumbing.jpg" alt="Home page of the Harbourline Plumbing sample site" loading="lazy" width="960" height="600" />
