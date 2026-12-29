@@ -524,10 +524,11 @@
     "tests": "An offline pytest suite on the model core, features and scorecard, run in CI on every push, plus an end-to-end smoke test."
   },
   {
-    "slug": "enterprise-options-trading-platform",
+    "slug": "stock-etf-risk-lab",
+    "old_slugs": ["enterprise-options-trading-platform"],
     "title": "Stock & ETF Risk Lab",
     "tagline": "What a mix of stocks and ETFs has returned, how rough it was and how far it can fall.",
-    "repo": "https://github.com/Dinusanth12/enterprise-options-trading-platform",
+    "repo": "https://github.com/Dinusanth12/Stock_-_ETF_Risk_Lab",
     "live": null,
     "stack": [
       "Python",
