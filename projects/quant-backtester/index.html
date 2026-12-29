@@ -132,7 +132,7 @@ qb run --config config/my_backtest.yaml</code></pre></div></li></ol></section>
   <section><h2>The interesting parts</h2><div class="ideas"><div class="idea"><b>No trading on prices you could not have seen</b><span>A signal computed from one day&#x27;s close becomes an order that fills at the next day&#x27;s close. Simple, a little slow (about 2,300 daily bars a second), and it rules out the most common backtest bug.</span></div><div class="idea"><b>Walk-forward validation</b><span>Parameters are fitted on one window and tested on the next, so a good result has to survive data it was not tuned on.</span></div></div></section>
   <section><h2>Where things live</h2><table><tr><td>qb/core/engine_vectorized.py</td><td>the simulation engine</td></tr><tr><td>qb/strategies/</td><td>signal generation</td></tr><tr><td>qb/metrics/</td><td>performance metrics</td></tr><tr><td>qb/research/</td><td>walk-forward and parameter sweeps</td></tr><tr><td>qb/gui/</td><td>the tkinter app</td></tr></table></section>
   <section><h2>How it's tested</h2><p>16 pytest tests on the metrics, execution costs and the engine end to end, with an 80% coverage floor in CI.</p></section>
-  <section><div class="next"><a href="../enterprise-options-trading-platform/">Previous: Stock &amp; ETF Risk Lab</a><a href="../job-radar/">Next: Job Radar</a></div></section>
+  <section><div class="next"><a href="../stock-etf-risk-lab/">Previous: Stock &amp; ETF Risk Lab</a><a href="../job-radar/">Next: Job Radar</a></div></section>
 </div>
 </main>
 <footer><div class="wrap">Built and hosted on GitHub Pages. Written by Dinusanth Surendran, 2026.</div></footer>

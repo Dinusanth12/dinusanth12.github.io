@@ -9,6 +9,7 @@ Pages share the portfolio's colours and type.
 
 An entry with "public": false is skipped until its repo is live, and a page left over
 from a removed or hidden entry is deleted, so the folder always matches the data.
+A renamed entry lists its earlier addresses in "old_slugs"; each becomes a redirect page.
 Standard library only.
 """
 from __future__ import annotations
@@ -327,6 +328,14 @@ def sitemap(items: list[dict]) -> str:
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "\n</urlset>\n")
 
 
+def redirect(t: dict) -> str:
+    to = f"{SITE}projects/{t['slug']}/"
+    return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>{E(t["title"])} has moved</title>\n'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">\n'
+            f'<link rel="canonical" href="{E(to)}">\n<meta http-equiv="refresh" content="0; url=../{E(t["slug"])}/">\n'
+            f'</head>\n<body>\n<p>This page moved to <a href="../{E(t["slug"])}/">{E(t["title"])}</a>.</p>\n</body>\n</html>\n')
+
+
 def outputs() -> dict[Path, str]:
     items = [t for t in json.loads(DATA.read_text(encoding="utf-8")) if t.get("public", True)]
     out: dict[Path, str] = {OUT / "index.html": index(items), ROOT / "sitemap.xml": sitemap(items),
@@ -335,6 +344,8 @@ def outputs() -> dict[Path, str]:
         prev = items[i - 1] if i > 0 else None
         nxt = items[i + 1] if i + 1 < len(items) else None
         out[OUT / t["slug"] / "index.html"] = page(t, prev, nxt)
+        for old in t.get("old_slugs", []):
+            out[OUT / old / "index.html"] = redirect(t)
     return out
 
 
@@ -362,7 +373,7 @@ def main(argv: list[str] | None = None) -> int:
     for p, s in want.items():
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(s, encoding="utf-8", newline="\n")
-    print(f"wrote {len(want) - 3} walkthroughs, the index, the NexLane page and sitemap.xml; removed {len(stale)} stale")
+    print(f"wrote {len(want) - 3} walkthrough and redirect pages, the index, the NexLane page and sitemap.xml; removed {len(stale)} stale")
     return 0
 
 
