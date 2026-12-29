@@ -132,7 +132,7 @@ python cli.py &quot;Brazil vs Morocco&quot; --forward</code></pre></div></li><li
   <section><h2>The interesting parts</h2><div class="ideas"><div class="idea"><b>An honest yardstick</b><span>The Elo baseline only ever sees earlier matches, so it is the fair comparison. Some model settings were fitted on tournament games, so its line reads as a best case.</span></div><div class="idea"><b>Why Dixon-Coles</b><span>Plain Poisson underrates 0-0 and 1-1. Dixon-Coles adds a small dependence term for low scores, which matters in tight tournament games.</span></div></div></section>
   <section><h2>Where things live</h2><table><tr><td>models/predictor.py</td><td>the match model</td></tr><tr><td>models/score_probs.py</td><td>goal chances read off the score grid</td></tr><tr><td>calibration/</td><td>the Elo engine, goal rate fits and Dixon-Coles helpers</td></tr><tr><td>factors/</td><td>the small regularized adjustments</td></tr><tr><td>gui/app.py</td><td>the Streamlit dashboard</td></tr><tr><td>backtest/scorecard.py</td><td>the 2026 World Cup scorecard</td></tr></table></section>
   <section><h2>How it's tested</h2><p>An offline pytest suite on the model core, features and scorecard, run in CI on every push, plus an end-to-end smoke test.</p></section>
-  <section><div class="next"><a href="../orderbook-lab/">Previous: Order Book Lab</a><a href="../enterprise-options-trading-platform/">Next: Enterprise Options Trading Platform</a></div></section>
+  <section><div class="next"><a href="../orderbook-lab/">Previous: Order Book Lab</a><a href="../enterprise-options-trading-platform/">Next: Stock &amp; ETF Risk Lab</a></div></section>
 </div>
 </main>
 <footer><div class="wrap">Built and hosted on GitHub Pages. Written by Dinusanth Surendran, 2026.</div></footer>

@@ -525,79 +525,75 @@
   },
   {
     "slug": "enterprise-options-trading-platform",
-    "title": "Enterprise Options Trading Platform",
-    "tagline": "An options pricing engine with a FastAPI backend and a Streamlit dashboard.",
+    "title": "Stock & ETF Risk Lab",
+    "tagline": "What a mix of stocks and ETFs has returned, how rough it was and how far it can fall.",
     "repo": "https://github.com/Dinusanth12/enterprise-options-trading-platform",
     "live": null,
     "stack": [
       "Python",
-      "FastAPI",
+      "pandas",
+      "NumPy",
       "Streamlit",
-      "Plotly",
-      "NumPy"
+      "Plotly"
     ],
-    "minute": "Price European and American options three ways (Black-Scholes, a binomial tree and Monte Carlo with antithetic variates), see every Greek, and explore 3D price and Greek surfaces across strikes and expiries. The pricing engine and its API are the real work and are tested; the risk, portfolio and trading tabs are interface mockups with sample data, and the README says so.",
+    "minute": "Pick some stocks or ETFs and weights to see yearly return, volatility, worst fall, one-day VaR and CVaR, beta, alpha and correlation against a benchmark, plus the range the mix could land in over the next 12 months. Prices are real or you get an error. The project began as an options pricing engine, and that code is still in the repo, tested but no longer developed.",
     "try": [
       {
-        "text": "One command checks dependencies, starts both servers and opens the app.",
-        "code": "python start_app.py"
-      },
-      {
-        "text": "Or start the pieces yourself. The API docs are then at localhost:8000/docs.",
-        "code": "python run_backend.py\npython run_enterprise_frontend.py"
+        "text": "Install and start the dashboard on localhost:8501.",
+        "code": "pip install -r requirements-ci.txt streamlit plotly yfinance\nstreamlit run ui/stocks_app.py"
       }
     ],
     "flow": [
       {
-        "name": "Frontend",
-        "text": "A Streamlit dashboard whose analytics tab calls the API for prices, Greeks and surfaces."
+        "name": "Prices",
+        "text": "Adjusted daily closes from Yahoo Finance for the tickers you type."
       },
       {
-        "name": "API",
-        "text": "FastAPI endpoints for prices, Greeks, a three-model comparison and surfaces, with interactive docs."
+        "name": "Measure",
+        "text": "Return, risk and benchmark numbers for each ticker and for your mix, rebalanced daily."
       },
       {
-        "name": "Engines",
-        "text": "Black-Scholes closed form, a binomial tree for early exercise, and Monte Carlo with antithetic variates."
+        "name": "Replay",
+        "text": "Month-long blocks of real past days are resampled to give a 12-month range."
       },
       {
-        "name": "Quotes",
-        "text": "Recent prices for SPY, QQQ, IWM, GLD and TLT from Yahoo Finance through yfinance, with simulated numbers if the download fails."
+        "name": "Show",
+        "text": "A comparison table, growth and drawdown charts and a correlation grid in Streamlit."
       }
     ],
     "ideas": [
       {
-        "name": "Three engines, one answer",
-        "text": "Running the same option through three methods is a built-in check: when the closed form, the tree and the simulation agree, the code is probably right."
+        "name": "Blocks, not a bell curve",
+        "text": "Resampling whole months keeps volatility clustering and fat tails. It is a spread of the past, not a forecast."
       },
       {
-        "name": "Separate backend and frontend",
-        "text": "The pricing lives behind an API, so the maths can be tested and reused without the UI."
+        "name": "No made-up prices",
+        "text": "If a download fails the dashboard says so instead of filling in simulated numbers."
       }
     ],
     "files": [
       [
+        "app/stocks/",
+        "price download and the measures"
+      ],
+      [
+        "ui/stocks_app.py",
+        "the dashboard"
+      ],
+      [
         "app/core/",
-        "pricing engines and Greeks"
-      ],
-      [
-        "app/api/",
-        "FastAPI routes"
-      ],
-      [
-        "ui/enterprise_app.py",
-        "the Streamlit frontend"
+        "the earlier option pricing engines"
       ],
       [
         "start_app.py",
         "one command launcher"
       ],
       [
-        "tests/",
+        "app/tests/",
         "pytest suite"
       ]
     ],
-    "tests": "91 pytest cases on the pricing models: put-call parity, the tree converging to Black-Scholes, the early-exercise premium on American puts and the Monte Carlo error band. CI runs them on every push."
+    "tests": "pytest cases check the stock measures against known answers, such as a doubled benchmark giving a beta of 2. The older option pricing tests still run alongside them in CI."
   },
   {
     "slug": "quant-backtester",
